@@ -16,6 +16,7 @@ struct Params {
     int max_keypoints = 4000, iterations = 10000;
     double contrast = 0.03, ratio = 0.8, reprojection = 3;
     unsigned seed = 21;
+    bool profile_ransac = false;
 };
 struct Keypoint {
     double x, y;
@@ -46,6 +47,7 @@ struct PipelineResult {
     std::array<double, 6> ms{};
     int points_a = 0, points_b = 0, matches = 0;
     double h2d_ms = 0, d2h_ms = 0;
+    std::array<double, 4> ransac_profile_ms{};
 };
 
 

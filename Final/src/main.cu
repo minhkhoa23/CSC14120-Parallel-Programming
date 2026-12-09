@@ -11,17 +11,27 @@ namespace {
 constexpr array<const char *, 6> stage_names{
     "Preprocess", "DoG detection", "BRIEF", "Hamming matching", "RANSAC / DLT", "Warp & blend"
 };
+constexpr array pipelines{run_v0, run_v1, run_v2};
+constexpr array<const char *, 4> ransac_steps{
+    "select_ms", "collect_inliers_ms", "refit_ms", "score_refined_ms"
+};
 }
 
 int main(int argc, char **argv) {
     try {
         if (argc < 4)
             throw runtime_error(
-                "Usage: stitch left right output --version <0|1> [--runs N] [--metrics result.json]");
+                "Usage: stitch left right output --version <0|1|2> [--runs N] [--metrics result.json]"
+                " [--profile-ransac]");
         int runs = 5, version = 0;
         string metrics;
+        Params params;
         for (int i = 4; i < argc; ++i) {
             string arg = argv[i];
+            if (arg == "--profile-ransac") {
+                params.profile_ransac = true;
+                continue;
+            }
             if (i + 1 >= argc)
                 throw runtime_error("Missing option value");
             string value = argv[++i];
@@ -40,18 +50,21 @@ int main(int argc, char **argv) {
                     throw runtime_error("Unknown option: " + arg);
             }
         }
-        if (version != 0 && version != 1)
-            throw runtime_error("Available versions are 0 and 1");
+        if (version < 0 || size_t(version) >= pipelines.size())
+            throw runtime_error("Available versions are 0, 1 and 2");
         if (runs < 1)
             throw runtime_error("Runs must be positive");
-        auto pipeline = version == 0 ? run_v0 : run_v1;
+        bool uses_cuda = version != 0;
+        if (params.profile_ransac && !uses_cuda)
+            throw runtime_error("--profile-ransac requires version 1 or 2");
+        auto pipeline = pipelines[version];
         auto a = read_image(argv[1]), b = read_image(argv[2]);
-        Params params;
         pipeline(a, b, params);
-        string gpu = version == 1 ? gpu_name_v1() : "";
+        string gpu = uses_cuda ? gpu_name_v1() : "";
         vector<array<double, 6>> stages;
         vector<double> totals;
         double h2d = 0, d2h = 0;
+        array<double, ransac_steps.size()> ransac_profile{};
         PipelineResult result;
         for (int run = 0; run < runs; ++run) {
             auto begin = chrono::high_resolution_clock::now();
@@ -61,6 +74,9 @@ int main(int argc, char **argv) {
             stages.push_back(current.ms);
             h2d += current.h2d_ms / runs;
             d2h += current.d2h_ms / runs;
+            if (params.profile_ransac)
+                for (size_t step = 0; step < ransac_profile.size(); ++step)
+                    ransac_profile[step] += current.ransac_profile_ms[step] / runs;
             result = move(current);
         }
         write_image(argv[3], result.panorama);
@@ -78,12 +94,15 @@ int main(int argc, char **argv) {
              << ", " << runs << " timed runs after warm-up\n";
         for (int s = 0; s < 6; ++s)
             cout << "Stage " << s + 1 << " (" << stage_names[s] << "): " << means[s] << " ms\n";
-        if (version == 1) {
+        if (uses_cuda) {
             cout << "Total GPU kernel time: " << kernel << " ms\n";
             cout << "Total H2D + D2H transfer time: " << h2d + d2h << " ms\n";
         }
         cout << "End-to-end excluding disk I/O: " << mean << " ms (min " << fastest
              << " ms, stddev " << stddev << " ms)\n";
+        if (params.profile_ransac)
+            for (size_t step = 0; step < ransac_profile.size(); ++step)
+                cout << "RANSAC " << ransac_steps[step] << ": " << ransac_profile[step] << " ms\n";
         if (!metrics.empty()) {
             ofstream out(metrics);
             if (!out)
@@ -120,13 +139,19 @@ int main(int argc, char **argv) {
             out << "],\"panorama_size\":[" << result.panorama.w << ',' << result.panorama.h
                 << "],\"panorama_origin\":[" << result.panorama.origin[0] << ','
                 << result.panorama.origin[1] << ']';
-            if (version == 1) {
+            if (uses_cuda) {
                 out << ",\"gpu\":" << quoted(gpu) << ",\"gpu_kernel_ms\":" << kernel
                     << ",\"transfer_ms\":" << h2d + d2h << ",\"h2d_ms\":" << h2d
                     << ",\"d2h_ms\":" << d2h;
             } else {
                 out << ",\"gpu\":null,\"gpu_kernel_ms\":null,\"transfer_ms\":null"
                        ",\"h2d_ms\":null,\"d2h_ms\":null";
+            }
+            if (params.profile_ransac) {
+                out << ",\"ransac_profile_ms\":{";
+                for (size_t step = 0; step < ransac_profile.size(); ++step)
+                    out << (step ? "," : "") << quoted(ransac_steps[step]) << ':' << ransac_profile[step];
+                out << '}';
             }
             out << "}\n";
             if (!out)

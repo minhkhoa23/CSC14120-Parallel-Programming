@@ -9,13 +9,13 @@ void validate_image(const Image &image) {
         image.rgb.size() != size_t(image.w) * image.h * 3)
         throw std::runtime_error("Invalid image dimensions");
 }
-}
 
-PipelineResult run_v1(const Image &a, const Image &b, const Params &p) {
+PipelineResult run_cuda(const Image &a, const Image &b, const Params &p,
+                        v1::ModelSelection selection) {
     validate_image(a);
     validate_image(b);
     if (p.max_keypoints < 0 || p.iterations < 1)
-        throw std::runtime_error("Invalid V1 pipeline parameters");
+        throw std::runtime_error("Invalid CUDA pipeline parameters");
 
     PipelineResult result;
     v1::Execution execution(result);
@@ -28,11 +28,20 @@ PipelineResult run_v1(const Image &a, const Image &b, const Params &p) {
 
     DeviceBuffer<Match> matches(left.count);
     result.matches = v1::match(left, right, matches.data(), p, execution);
-    result.model = v1::homography(left, right, matches.data(), result.matches, p, execution);
+    result.model = v1::homography(left, right, matches.data(), result.matches, p, execution, selection);
     result.panorama = v1::warp_blend(a, b, left, right, result.model, execution);
     result.points_a = left.count;
     result.points_b = right.count;
     return result;
+}
+} // namespace
+
+PipelineResult run_v1(const Image &a, const Image &b, const Params &p) {
+    return run_cuda(a, b, p, v1::ModelSelection::AllHypotheses);
+}
+
+PipelineResult run_v2(const Image &a, const Image &b, const Params &p) {
+    return run_cuda(a, b, p, v1::ModelSelection::BlockWinners);
 }
 
 std::string gpu_name_v1() {

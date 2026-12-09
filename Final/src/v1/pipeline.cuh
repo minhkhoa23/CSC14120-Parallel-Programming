@@ -5,6 +5,8 @@
 namespace v1 {
 
 enum Stage { Preprocess, Detection, Description, Matching, Homography, WarpBlend };
+enum class ModelSelection { AllHypotheses, BlockWinners };
+enum RansacStep { SelectModel, CollectInliers, RefitModel, ScoreRefined };
 constexpr int block_size = 128;
 
 inline int blocks(size_t count) { return int((count + block_size - 1) / block_size); }
@@ -15,6 +17,13 @@ public:
 
     template <typename Work>
     void kernels(Stage stage, Work work) { result_.ms[stage] += timer_.measure(work); }
+
+    template <typename Work>
+    void ransac_step(RansacStep step, Work work) {
+        double elapsed = timer_.measure(work);
+        result_.ransac_profile_ms[step] += elapsed;
+        result_.ms[Homography] += elapsed;
+    }
 
     template <typename T>
     void upload(T *dst, const T *src, size_t count) {
@@ -60,7 +69,7 @@ void detect(DeviceImage &, const Params &, Execution &);
 void describe(DeviceImage &, DeviceImage &, Execution &);
 int match(const DeviceImage &, const DeviceImage &, Match *, const Params &, Execution &);
 HomographyResult homography(const DeviceImage &, const DeviceImage &, const Match *, int,
-                            const Params &, Execution &);
+                            const Params &, Execution &, ModelSelection);
 Image warp_blend(const Image &, const Image &, const DeviceImage &, const DeviceImage &,
                  const HomographyResult &, Execution &);
 
