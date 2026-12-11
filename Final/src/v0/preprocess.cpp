@@ -1,4 +1,5 @@
 // Tham khảo Gaussian pyramid: ParaPano/filter.cpp (MIT).
+#include "pipeline.h"
 #include "../gaussian.h"
 PreprocessedImage preprocess_v0(const Image &image, const Params &) {
     int w = image.w, h = image.h;

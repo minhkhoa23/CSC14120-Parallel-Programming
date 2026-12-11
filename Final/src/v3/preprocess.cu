@@ -1,7 +1,5 @@
 #include "pipeline.cuh"
 #include "../gaussian.h"
-#include "../v4/streaming.cuh"
-#include <cstring>
 #include <mutex>
 
 namespace v3 {
@@ -73,21 +71,20 @@ __global__ void gaussian_pass_tiled(const float *in, float *out, int w, int h,
     out[y * w + x] = value;
 }
 
-void launch_preprocess(DeviceImage &out, float *gray, float *temp, const GaussianFilters &filters,
-                       cudaStream_t stream = nullptr) {
+void launch_preprocess(DeviceImage &out, float *gray, float *temp, const GaussianFilters &filters) {
     const dim3 block(tile_width, tile_height);
     const int tiles_x = (out.w + tile_width - 1) / tile_width;
     const int tiles_y = (out.h + tile_height - 1) / tile_height;
     const int grid = tiles_x * tiles_y;
-    rgb_to_gray<<<blocks(out.pixels), block_size, 0, stream>>>(out.rgb.data(), gray, out.pixels);
+    rgb_to_gray<<<blocks(out.pixels), block_size>>>(out.rgb.data(), gray, out.pixels);
     for (int level = 0; level < gaussian_levels; ++level) {
         const int radius = filters.radius(level);
         const int offset = filters.offsets[level];
         const size_t horizontal_bytes = (tile_width + 2 * radius) * tile_height * sizeof(float);
         const size_t vertical_bytes = tile_width * (tile_height + 2 * radius) * sizeof(float);
-        gaussian_pass_tiled<true><<<grid, block, horizontal_bytes, stream>>>(gray, temp,
+        gaussian_pass_tiled<true><<<grid, block, horizontal_bytes>>>(gray, temp,
             out.w, out.h, tiles_x, offset, radius);
-        gaussian_pass_tiled<false><<<grid, block, vertical_bytes, stream>>>(temp,
+        gaussian_pass_tiled<false><<<grid, block, vertical_bytes>>>(temp,
             out.gaussian.data() + size_t(level) * out.pixels, out.w, out.h, tiles_x, offset, radius);
     }
 }
@@ -101,28 +98,6 @@ void preprocess_tiled_image(const Image &image, DeviceImage &out, Execution &exe
     });
 }
 
-struct InputEvents {
-    CudaEvent start, uploaded, finished;
-};
-
-void enqueue_preprocess(const Image &image, unsigned char *pinned, DeviceImage &out,
-                        float *gray, float *temp, const GaussianFilters &filters,
-                        cudaStream_t stream, const InputEvents &events) {
-    std::memcpy(pinned, image.rgb.data(), image.rgb.size());
-    CUDA_CHECK(cudaEventRecord(events.start.get(), stream));
-    CUDA_CHECK(cudaMemcpyAsync(out.rgb.data(), pinned, image.rgb.size(), cudaMemcpyHostToDevice,
-                               stream));
-    CUDA_CHECK(cudaEventRecord(events.uploaded.get(), stream));
-    launch_preprocess(out, gray, temp, filters, stream);
-    CUDA_CHECK(cudaGetLastError());
-    CUDA_CHECK(cudaEventRecord(events.finished.get(), stream));
-}
-
-double elapsed(const CudaEvent &start, const CudaEvent &end) {
-    float ms = 0;
-    CUDA_CHECK(cudaEventElapsedTime(&ms, start.get(), end.get()));
-    return ms;
-}
 } // namespace
 
 void preprocess(const Image &a, const Image &b, DeviceImage &left, DeviceImage &right,
@@ -133,43 +108,6 @@ void preprocess(const Image &a, const Image &b, DeviceImage &left, DeviceImage &
     execution.upload_constant(constant_weights, filters.weights.data(), filters.weights.size());
     preprocess_tiled_image(a, left, execution, filters);
     preprocess_tiled_image(b, right, execution, filters);
-}
-
-void preprocess_streamed(const Image &a, const Image &b, DeviceImage &left, DeviceImage &right,
-                         Execution &execution, v4::InputStaging &staging) {
-    if (!staging.fits(a.rgb.size(), b.rgb.size()))
-        throw std::invalid_argument("V4 pinned buffers are too small for the input images");
-    const auto &filters = gaussian_filters();
-    DeviceBuffer<float> left_gray(left.pixels), left_temp(left.pixels);
-    DeviceBuffer<float> right_gray(right.pixels), right_temp(right.pixels);
-    const InputEvents left_events, right_events;
-    const auto left_stream = staging.left_stream.get(), right_stream = staging.right_stream.get();
-    const std::lock_guard lock(weights_mutex);
-    execution.upload_constant(constant_weights, filters.weights.data(), filters.weights.size());
-
-    try {
-        enqueue_preprocess(a, staging.left(), left, left_gray.data(), left_temp.data(), filters,
-                           left_stream, left_events);
-        // The right upload can start as soon as the left upload frees the H2D engine.
-        CUDA_CHECK(cudaStreamWaitEvent(right_stream, left_events.uploaded.get(), 0));
-        enqueue_preprocess(b, staging.right(), right, right_gray.data(), right_temp.data(),
-                           filters, right_stream, right_events);
-        CUDA_CHECK(cudaEventSynchronize(left_events.finished.get()));
-        CUDA_CHECK(cudaEventSynchronize(right_events.finished.get()));
-    } catch (...) {
-        // Drain outstanding work before releasing the inputs, scratch buffers and weights.
-        cudaStreamSynchronize(left_stream);
-        cudaStreamSynchronize(right_stream);
-        throw;
-    }
-
-    const double copies = elapsed(left_events.start, left_events.uploaded) +
-                          elapsed(right_events.start, right_events.uploaded);
-    const double kernels = elapsed(left_events.uploaded, left_events.finished) +
-                           elapsed(right_events.uploaded, right_events.finished);
-    const double span = std::max(elapsed(left_events.start, left_events.finished),
-                                 elapsed(left_events.start, right_events.finished));
-    execution.streamed_preprocess(kernels, copies, span);
 }
 
 } // namespace v3

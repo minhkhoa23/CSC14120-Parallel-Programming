@@ -1,5 +1,5 @@
 // Tham khảo DoG: ParaPano/keyPointDetector.cpp (MIT).
-#include "../common.h"
+#include "pipeline.h"
 std::vector<Keypoint> detect_v0(const PreprocessedImage &im, const Params &p) {
     int w = im.w, h = im.h;
     std::vector<std::vector<float>> dog(4, std::vector<float>(size_t(w) * h));

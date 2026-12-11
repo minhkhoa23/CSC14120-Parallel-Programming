@@ -2,8 +2,6 @@
 #include "../common.h"
 #include "../cuda_utils.cuh"
 
-namespace v4 { class InputStaging; }
-
 namespace v3 {
 
 enum Stage { Preprocess, Detection, Description, Matching, Homography, WarpBlend };
@@ -24,13 +22,6 @@ public:
         double elapsed = timer_.measure(work);
         result_.ransac_profile_ms[step] += elapsed;
         result_.ms[Homography] += elapsed;
-    }
-
-    void streamed_preprocess(double kernels_ms, double image_h2d_ms, double span_ms) {
-        result_.ms[Preprocess] += kernels_ms;
-        result_.h2d_ms += image_h2d_ms;
-        result_.image_h2d_ms = image_h2d_ms;
-        result_.input_preprocess_span_ms = span_ms;
     }
 
     template <typename T>
@@ -80,8 +71,6 @@ struct DeviceImage {
 };
 
 void preprocess(const Image &, const Image &, DeviceImage &, DeviceImage &, Execution &);
-void preprocess_streamed(const Image &, const Image &, DeviceImage &, DeviceImage &, Execution &,
-                         v4::InputStaging &);
 void detect(DeviceImage &, const Params &, Execution &);
 void describe(DeviceImage &, DeviceImage &, Execution &);
 int match(const DeviceImage &, const DeviceImage &, Match *, const Params &, Execution &);

@@ -1,5 +1,5 @@
 // Tham khảo Hamming matching: ParaPano/README.md (MIT).
-#include "../common.h"
+#include "pipeline.h"
 int hamming(const Descriptor &a, const Descriptor &b) {
     int distance = 0;
     for (int word = 0; word < 8; ++word) {

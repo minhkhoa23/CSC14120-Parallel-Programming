@@ -1,4 +1,5 @@
 // Tham khảo inverse warping và feather blending: ParaPano/stitcher.cpp (MIT).
+#include "pipeline.h"
 #include "../warp_geometry.h"
 namespace {
 double sample(const Image &image, double x, double y, std::array<double, 3> &color) {

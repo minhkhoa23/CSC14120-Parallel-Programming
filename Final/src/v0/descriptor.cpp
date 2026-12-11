@@ -1,6 +1,6 @@
 // Tham khảo BRIEF: ParaPano/brief.cpp (MIT).
 #include "../brief_pattern.h"
-#include "../common.h"
+#include "pipeline.h"
 Features describe_v0(const PreprocessedImage &im, const std::vector<Keypoint> &points,
                      const Params &) {
     Features out;

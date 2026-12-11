@@ -1,4 +1,5 @@
-#include "../common.h"
+#include "pipeline.h"
+#include "../versions.h"
 #include <chrono>
 
 PipelineResult run_v0(const Image &a, const Image &b, const Params &p) {

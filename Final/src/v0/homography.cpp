@@ -1,5 +1,5 @@
 // RANSAC: ParaPano; normalized DLT: Hartley và Zisserman.
-#include "../common.h"
+#include "pipeline.h"
 #include "../homography_math.h"
 #include <random>
 
