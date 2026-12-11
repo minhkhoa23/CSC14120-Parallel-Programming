@@ -5,7 +5,6 @@
 namespace v1 {
 
 enum Stage { Preprocess, Detection, Description, Matching, Homography, WarpBlend };
-enum class ModelSelection { AllHypotheses, BlockWinners };
 enum RansacStep { SelectModel, CollectInliers, RefitModel, ScoreRefined };
 constexpr int block_size = 128;
 
@@ -69,7 +68,7 @@ void detect(DeviceImage &, const Params &, Execution &);
 void describe(DeviceImage &, DeviceImage &, Execution &);
 int match(const DeviceImage &, const DeviceImage &, Match *, const Params &, Execution &);
 HomographyResult homography(const DeviceImage &, const DeviceImage &, const Match *, int,
-                            const Params &, Execution &, ModelSelection);
+                            const Params &, Execution &);
 Image warp_blend(const Image &, const Image &, const DeviceImage &, const DeviceImage &,
                  const HomographyResult &, Execution &);
 

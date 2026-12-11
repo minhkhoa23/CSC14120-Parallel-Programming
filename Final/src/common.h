@@ -48,6 +48,7 @@ struct PipelineResult {
     int points_a = 0, points_b = 0, matches = 0;
     double h2d_ms = 0, d2h_ms = 0;
     std::array<double, 4> ransac_profile_ms{};
+    double image_h2d_ms = 0, input_preprocess_span_ms = 0;
 };
 
 

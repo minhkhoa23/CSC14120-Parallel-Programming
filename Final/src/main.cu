@@ -1,9 +1,12 @@
 #include "versions.h"
+#include "cuda_utils.cuh"
+#include "v4/streaming.cuh"
 #include <chrono>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <numeric>
+#include <optional>
 
 using namespace std;
 
@@ -11,17 +14,26 @@ namespace {
 constexpr array<const char *, 6> stage_names{
     "Preprocess", "DoG detection", "BRIEF", "Hamming matching", "RANSAC / DLT", "Warp & blend"
 };
-constexpr array pipelines{run_v0, run_v1, run_v2};
+constexpr array pipelines{run_v0, run_v1, run_v2, run_v3};
+constexpr int streaming_version = 4;
 constexpr array<const char *, 4> ransac_steps{
     "select_ms", "collect_inliers_ms", "refit_ms", "score_refined_ms"
 };
+
+std::string cuda_device_name() {
+    int device;
+    cudaDeviceProp properties{};
+    CUDA_CHECK(cudaGetDevice(&device));
+    CUDA_CHECK(cudaGetDeviceProperties(&properties, device));
+    return properties.name;
+}
 }
 
 int main(int argc, char **argv) {
     try {
         if (argc < 4)
             throw runtime_error(
-                "Usage: stitch left right output --version <0|1|2> [--runs N] [--metrics result.json]"
+                "Usage: stitch left right output --version <0|1|2|3|4> [--runs N] [--metrics result.json]"
                 " [--profile-ransac]");
         int runs = 5, version = 0;
         string metrics;
@@ -50,30 +62,45 @@ int main(int argc, char **argv) {
                     throw runtime_error("Unknown option: " + arg);
             }
         }
-        if (version < 0 || size_t(version) >= pipelines.size())
-            throw runtime_error("Available versions are 0, 1 and 2");
+        if (version < 0 || version > streaming_version)
+            throw runtime_error("Available versions are 0, 1, 2, 3 and 4");
         if (runs < 1)
             throw runtime_error("Runs must be positive");
         bool uses_cuda = version != 0;
         if (params.profile_ransac && !uses_cuda)
-            throw runtime_error("--profile-ransac requires version 1 or 2");
-        auto pipeline = pipelines[version];
+            throw runtime_error("--profile-ransac requires a CUDA version (1 through 4)");
         auto a = read_image(argv[1]), b = read_image(argv[2]);
-        pipeline(a, b, params);
-        string gpu = uses_cuda ? gpu_name_v1() : "";
+        optional<v4::InputStaging> staging;
+        double stream_setup_ms = 0;
+        if (version == streaming_version) {
+            auto begin = chrono::high_resolution_clock::now();
+            staging.emplace(a.rgb.size(), b.rgb.size());
+            stream_setup_ms = chrono::duration<double, milli>(
+                chrono::high_resolution_clock::now() - begin).count();
+        }
+        auto pipeline = [&] {
+            if (staging)
+                return run_v4(a, b, params, *staging);
+            return pipelines[version](a, b, params);
+        };
+        pipeline();
+        string gpu = uses_cuda ? cuda_device_name() : "";
         vector<array<double, 6>> stages;
         vector<double> totals;
         double h2d = 0, d2h = 0;
+        double image_h2d = 0, input_preprocess_span = 0;
         array<double, ransac_steps.size()> ransac_profile{};
         PipelineResult result;
         for (int run = 0; run < runs; ++run) {
             auto begin = chrono::high_resolution_clock::now();
-            auto current = pipeline(a, b, params);
+            auto current = pipeline();
             auto end = chrono::high_resolution_clock::now();
             totals.push_back(chrono::duration<double, milli>(end - begin).count());
             stages.push_back(current.ms);
             h2d += current.h2d_ms / runs;
             d2h += current.d2h_ms / runs;
+            image_h2d += current.image_h2d_ms / runs;
+            input_preprocess_span += current.input_preprocess_span_ms / runs;
             if (params.profile_ransac)
                 for (size_t step = 0; step < ransac_profile.size(); ++step)
                     ransac_profile[step] += current.ransac_profile_ms[step] / runs;
@@ -97,6 +124,11 @@ int main(int argc, char **argv) {
         if (uses_cuda) {
             cout << "Total GPU kernel time: " << kernel << " ms\n";
             cout << "Total H2D + D2H transfer time: " << h2d + d2h << " ms\n";
+        }
+        if (staging) {
+            cout << "RGB H2D on both streams (sum): " << image_h2d << " ms\n"
+                 << "RGB H2D + preprocessing (elapsed): " << input_preprocess_span << " ms\n"
+                 << "One-time stream and pinned buffer setup: " << stream_setup_ms << " ms\n";
         }
         cout << "End-to-end excluding disk I/O: " << mean << " ms (min " << fastest
              << " ms, stddev " << stddev << " ms)\n";
@@ -146,6 +178,11 @@ int main(int argc, char **argv) {
             } else {
                 out << ",\"gpu\":null,\"gpu_kernel_ms\":null,\"transfer_ms\":null"
                        ",\"h2d_ms\":null,\"d2h_ms\":null";
+            }
+            if (staging) {
+                out << ",\"streaming\":{\"image_h2d_ms\":" << image_h2d
+                    << ",\"input_preprocess_span_ms\":" << input_preprocess_span
+                    << ",\"setup_ms\":" << stream_setup_ms << '}';
             }
             if (params.profile_ransac) {
                 out << ",\"ransac_profile_ms\":{";

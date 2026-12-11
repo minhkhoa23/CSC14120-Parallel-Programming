@@ -1,6 +1,5 @@
 #include "pipeline.cuh"
 #include "../homography_math.h"
-#include "../v2/select_model.cuh"
 #include <random>
 
 namespace v1 {
@@ -66,20 +65,6 @@ __global__ void ransac_hypotheses(const dlt::Pair *pairs, int count, const Sampl
     int i = blockIdx.x * blockDim.x + threadIdx.x;
     if (i < iterations)
         models[i] = evaluate_hypothesis(pairs, count, samples[i], threshold);
-}
-
-__global__ void ransac_block_winners(const dlt::Pair *pairs, int count, const Sample *samples,
-                                    int iterations, double threshold, Model *models) {
-    int i = blockIdx.x * blockDim.x + threadIdx.x;
-    Model candidate{};
-    v2::ModelRank rank{-1, 0, -1};
-    if (i < iterations) {
-        candidate = evaluate_hypothesis(pairs, count, samples[i], threshold);
-        rank = {candidate.count, candidate.error, i};
-    }
-    // The last block still participates with inactive ranks for its extra lanes.
-    if (i == v2::best_in_block<block_size>(rank))
-        models[blockIdx.x] = candidate;
 }
 
 __device__ __forceinline__ Model best_model(const Model *models, int model_count) {
@@ -151,8 +136,7 @@ __global__ void profile_score(const dlt::Pair *pairs, int count, double threshol
 } // namespace
 
 HomographyResult homography(const DeviceImage &a, const DeviceImage &b, const Match *matches,
-                            int count, const Params &p, Execution &execution,
-                            ModelSelection selection) {
+                            int count, const Params &p, Execution &execution) {
     if (count < 4)
         throw std::runtime_error("Need at least four matches");
     // Sinh mẫu theo đúng thứ tự mt19937/uniform_int_distribution của V0.
@@ -171,21 +155,15 @@ HomographyResult homography(const DeviceImage &a, const DeviceImage &b, const Ma
     DeviceBuffer<Sample> device_samples(samples.size());
     DeviceBuffer<dlt::Pair> pairs(count);
     int grids = blocks(samples.size());
-    bool reduce = selection == ModelSelection::BlockWinners;
-    int model_count = reduce ? grids : p.iterations;
+    int model_count = p.iterations;
     DeviceBuffer<Model> hypotheses(model_count), best(1);
     DeviceBuffer<int> inliers(count);
     execution.upload(device_samples.data(), samples.data(), samples.size());
     auto evaluate = [&] {
         gather_pairs<<<blocks(count), block_size>>>(a.points.data(), b.points.data(), matches,
                                                     count, pairs.data());
-        if (reduce) {
-            ransac_block_winners<<<grids, block_size>>>(pairs.data(), count, device_samples.data(),
-                p.iterations, p.reprojection, hypotheses.data());
-        } else {
-            ransac_hypotheses<<<grids, block_size>>>(pairs.data(), count, device_samples.data(),
-                p.iterations, p.reprojection, hypotheses.data());
-        }
+        ransac_hypotheses<<<grids, block_size>>>(pairs.data(), count, device_samples.data(),
+            p.iterations, p.reprojection, hypotheses.data());
     };
     if (p.profile_ransac) {
         DeviceBuffer<Model> refined(1);
