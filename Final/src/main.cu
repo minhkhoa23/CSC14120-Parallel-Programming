@@ -2,6 +2,7 @@
 #include "cuda_utils.cuh"
 #include "v4/streaming.cuh"
 #include "v5/workspace.cuh"
+#include "v6/workspace.cuh"
 #include <chrono>
 #include <fstream>
 #include <iomanip>
@@ -18,8 +19,18 @@ constexpr array<const char *, 6> stage_names{
 constexpr array pipelines{run_v0, run_v1, run_v2, run_v3};
 constexpr int streaming_version = 4;
 constexpr int workspace_version = 5;
+constexpr int early_rejection_version = 6;
 constexpr array<const char *, 4> ransac_steps{
     "select_ms", "collect_inliers_ms", "refit_ms", "score_refined_ms"
+};
+constexpr array<const char *, 6> ransac_work_fields{
+    "seed_hypotheses", "seed_best_inliers", "fitted_hypotheses",
+    "rejected_hypotheses", "full_match_checks", "executed_match_checks"
+};
+
+struct WorkspaceState {
+    size_t growths = 0, device_bytes = 0;
+    double host_panorama_ms = 0;
 };
 
 std::string cuda_device_name() {
@@ -35,7 +46,7 @@ int main(int argc, char **argv) {
     try {
         if (argc < 4)
             throw runtime_error(
-                "Usage: stitch left right output --version <0|1|2|3|4|5> [--runs N] [--metrics result.json]"
+                "Usage: stitch left right output --version <0|1|2|3|4|5|6> [--runs N] [--metrics result.json]"
                 " [--profile-ransac]");
         int runs = 5, version = 0;
         string metrics;
@@ -64,20 +75,25 @@ int main(int argc, char **argv) {
                     throw runtime_error("Unknown option: " + arg);
             }
         }
-        if (version < 0 || version > workspace_version)
-            throw runtime_error("Available versions are 0 through 5");
+        if (version < 0 || version > early_rejection_version)
+            throw runtime_error("Available versions are 0 through 6");
         if (runs < 1)
             throw runtime_error("Runs must be positive");
         bool uses_cuda = version != 0;
         if (params.profile_ransac && !uses_cuda)
-            throw runtime_error("--profile-ransac requires a CUDA version (1 through 5)");
+            throw runtime_error("--profile-ransac requires a CUDA version (1 through 6)");
         auto a = read_image(argv[1]), b = read_image(argv[2]);
         optional<v4::InputStaging> staging;
         optional<v5::Workspace> workspace;
+        optional<v6::Workspace> pruning_workspace;
         double stream_setup_ms = 0;
-        if (version == streaming_version || version == workspace_version) {
+        const bool streams = version >= streaming_version;
+        const bool reuse_workspace = version >= workspace_version;
+        if (streams) {
             auto begin = chrono::high_resolution_clock::now();
-            if (version == workspace_version)
+            if (version == early_rejection_version)
+                pruning_workspace.emplace(a.rgb.size(), b.rgb.size());
+            else if (version == workspace_version)
                 workspace.emplace(a.rgb.size(), b.rgb.size());
             else
                 staging.emplace(a.rgb.size(), b.rgb.size());
@@ -86,13 +102,24 @@ int main(int argc, char **argv) {
         }
         PipelineResult result;
         auto pipeline = [&] {
+            if (pruning_workspace)
+                return run_v6(a, b, params, *pruning_workspace, move(result.panorama));
             if (workspace)
                 return run_v5(a, b, params, *workspace, move(result.panorama));
             if (staging)
                 return run_v4(a, b, params, *staging);
             return pipelines[version](a, b, params);
         };
-        const bool streams = staging || workspace;
+        auto workspace_state = [&] {
+            const auto read = [](const auto &ws) {
+                return WorkspaceState{ws.device_growths, ws.device_bytes(), ws.host_panorama_prepare_ms};
+            };
+            if (pruning_workspace)
+                return read(*pruning_workspace);
+            if (workspace)
+                return read(*workspace);
+            return WorkspaceState{};
+        };
         double warmup_ms = 0, warmup_host_panorama_ms = 0;
         size_t warmup_growths = 0;
         if (streams) {
@@ -100,10 +127,11 @@ int main(int argc, char **argv) {
             auto warmup = pipeline();
             warmup_ms = chrono::duration<double, milli>(
                 chrono::high_resolution_clock::now() - begin).count();
-            if (workspace) {
+            if (reuse_workspace) {
                 result.panorama = move(warmup.panorama);
-                warmup_growths = workspace->device_growths;
-                warmup_host_panorama_ms = workspace->host_panorama_prepare_ms;
+                const auto state = workspace_state();
+                warmup_growths = state.growths;
+                warmup_host_panorama_ms = state.host_panorama_ms;
             }
         } else {
             pipeline();
@@ -115,6 +143,7 @@ int main(int argc, char **argv) {
         double image_h2d = 0, input_preprocess_span = 0;
         double host_panorama_prepare_ms = 0;
         array<double, ransac_steps.size()> ransac_profile{};
+        array<double, ransac_work_fields.size()> ransac_work{};
         for (int run = 0; run < runs; ++run) {
             auto begin = chrono::high_resolution_clock::now();
             auto current = pipeline();
@@ -125,11 +154,20 @@ int main(int argc, char **argv) {
             d2h += current.d2h_ms / runs;
             image_h2d += current.image_h2d_ms / runs;
             input_preprocess_span += current.input_preprocess_span_ms / runs;
-            if (workspace)
-                host_panorama_prepare_ms += workspace->host_panorama_prepare_ms / runs;
-            if (params.profile_ransac)
+            if (reuse_workspace)
+                host_panorama_prepare_ms += workspace_state().host_panorama_ms / runs;
+            if (params.profile_ransac) {
                 for (size_t step = 0; step < ransac_profile.size(); ++step)
                     ransac_profile[step] += current.ransac_profile_ms[step] / runs;
+                if (pruning_workspace) {
+                    const auto &w = pruning_workspace->ransac_work;
+                    const array counts{double(w.seed_hypotheses), double(w.seed_best_inliers),
+                        double(w.fitted_hypotheses), double(w.rejected_hypotheses),
+                        double(w.full_match_checks), double(w.executed_match_checks)};
+                    for (size_t field = 0; field < counts.size(); ++field)
+                        ransac_work[field] += counts[field] / runs;
+                }
+            }
             result = move(current);
         }
         write_image(argv[3], result.panorama);
@@ -156,17 +194,21 @@ int main(int argc, char **argv) {
                  << "RGB H2D + preprocessing (elapsed): " << input_preprocess_span << " ms\n"
                  << "One-time stream and pinned buffer setup: " << stream_setup_ms << " ms\n";
         }
-        if (workspace) {
+        const auto final_workspace = workspace_state();
+        if (reuse_workspace) {
             cout << "Host panorama preparation: " << host_panorama_prepare_ms << " ms\n"
-                 << "V5 workspace growths during measurement: "
-                 << workspace->device_growths - warmup_growths << '\n'
-                 << "V5 cached device scratch: " << workspace->device_bytes() << " bytes\n";
+                 << "V" << version << " workspace growths during measurement: "
+                 << final_workspace.growths - warmup_growths << '\n'
+                 << "V" << version << " cached device scratch: " << final_workspace.device_bytes << " bytes\n";
         }
         cout << "End-to-end excluding disk I/O: " << mean << " ms (min " << fastest
              << " ms, stddev " << stddev << " ms)\n";
         if (params.profile_ransac)
             for (size_t step = 0; step < ransac_profile.size(); ++step)
                 cout << "RANSAC " << ransac_steps[step] << ": " << ransac_profile[step] << " ms\n";
+        if (params.profile_ransac && pruning_workspace)
+            for (size_t field = 0; field < ransac_work.size(); ++field)
+                cout << "RANSAC " << ransac_work_fields[field] << ": " << ransac_work[field] << '\n';
         if (!metrics.empty()) {
             ofstream out(metrics);
             if (!out)
@@ -217,18 +259,24 @@ int main(int argc, char **argv) {
                     << ",\"setup_ms\":" << stream_setup_ms
                     << ",\"warmup_ms\":" << warmup_ms << '}';
             }
-            if (workspace) {
+            if (reuse_workspace) {
                 out << ",\"workspace\":{\"host_panorama_prepare_ms\":" << host_panorama_prepare_ms
                     << ",\"warmup_host_panorama_prepare_ms\":" << warmup_host_panorama_ms
                     << ",\"warmup_device_growths\":" << warmup_growths
-                    << ",\"timed_device_growths\":" << workspace->device_growths - warmup_growths
-                    << ",\"cached_device_bytes\":" << workspace->device_bytes()
+                    << ",\"timed_device_growths\":" << final_workspace.growths - warmup_growths
+                    << ",\"cached_device_bytes\":" << final_workspace.device_bytes
                     << ",\"cached_host_panorama_bytes\":" << result.panorama.rgb.capacity() << '}';
             }
             if (params.profile_ransac) {
                 out << ",\"ransac_profile_ms\":{";
                 for (size_t step = 0; step < ransac_profile.size(); ++step)
                     out << (step ? "," : "") << quoted(ransac_steps[step]) << ':' << ransac_profile[step];
+                out << '}';
+            }
+            if (params.profile_ransac && pruning_workspace) {
+                out << ",\"ransac_work\":{";
+                for (size_t field = 0; field < ransac_work.size(); ++field)
+                    out << (field ? "," : "") << quoted(ransac_work_fields[field]) << ':' << ransac_work[field];
                 out << '}';
             }
             out << "}\n";
