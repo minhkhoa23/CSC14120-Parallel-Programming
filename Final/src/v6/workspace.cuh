@@ -1,6 +1,5 @@
 #pragma once
 #include "streaming.cuh"
-#include <cstdint>
 #include <memory>
 
 namespace v6 {
@@ -8,15 +7,6 @@ namespace v6 {
 struct Candidate {
     int pixel, level;
     float response;
-};
-
-struct RansacWork {
-    size_t seed_hypotheses = 0;
-    size_t seed_best_inliers = 0;
-    size_t fitted_hypotheses = 0;
-    size_t rejected_hypotheses = 0;
-    std::uint64_t full_match_checks = 0;
-    std::uint64_t executed_match_checks = 0;
 };
 
 template <typename T>
@@ -54,8 +44,15 @@ struct Workspace {
         device_growths += panorama.reserve(bytes);
     }
 
+    void prepare_inlier_scan(size_t matches, size_t scan_bytes) {
+        device_growths += inlier_indices.reserve(4 * matches);
+        device_growths += reprojection_errors.reserve(matches);
+        device_growths += scan_storage.reserve(scan_bytes);
+    }
+
     size_t device_bytes() const {
-        return dog.bytes() + candidates.bytes() + candidate_count.bytes() + panorama.bytes();
+        return dog.bytes() + candidates.bytes() + candidate_count.bytes() + panorama.bytes() +
+               inlier_indices.bytes() + reprojection_errors.bytes() + scan_storage.bytes();
     }
 
     InputStaging staging;
@@ -63,7 +60,10 @@ struct Workspace {
     ReusableDeviceBuffer<Candidate> candidates;
     ReusableDeviceBuffer<int> candidate_count;
     ReusableDeviceBuffer<unsigned char> panorama;
-    RansacWork ransac_work;
+    // Four slices for flags, offsets, and the two ordered inlier lists.
+    ReusableDeviceBuffer<int> inlier_indices;
+    ReusableDeviceBuffer<double> reprojection_errors;
+    ReusableDeviceBuffer<unsigned char> scan_storage;
     size_t device_growths = 0;
     double host_panorama_prepare_ms = 0;
 };

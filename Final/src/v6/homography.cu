@@ -2,15 +2,11 @@
 #include "../homography_math.h"
 #include "select_model.cuh"
 #include "workspace.cuh"
+#include <cub/device/device_scan.cuh>
 #include <random>
-#include <type_traits>
 
 namespace v6 {
 namespace {
-constexpr int seed_hypotheses = 4 * block_size;
-constexpr int seed_block_size = warp_width;
-constexpr int rejection_check_stride = 32;
-
 struct Sample {
     int ids[4];
 };
@@ -28,12 +24,6 @@ struct Model {
     double error;
 };
 
-struct HypothesisWork {
-    int full_checks;
-    int checked_matches;
-    bool rejected;
-};
-
 __global__ void gather_pairs(const Keypoint *a, const Keypoint *b, const Match *matches,
                              int count, dlt::Pair *pairs) {
     int i = blockIdx.x * blockDim.x + threadIdx.x;
@@ -43,90 +33,49 @@ __global__ void gather_pairs(const Keypoint *a, const Keypoint *b, const Match *
     }
 }
 
-__device__ __forceinline__ void score_match(Model &model, const dlt::Pair *pairs, int i,
-                                           double threshold, int *inliers) {
-    const double *h = model.h;
-    const auto q = pairs[i];
+__device__ __forceinline__ bool inlier_error(const double *h, const dlt::Pair &q,
+                                             double threshold, double &error) {
     double z = h[6] * q.x + h[7] * q.y + h[8];
     if (!dlt::finite(z) || fabs(z) < 1e-10)
-        return;
+        return false;
     double x = (h[0] * q.x + h[1] * q.y + h[2]) / z;
     double y = (h[3] * q.x + h[4] * q.y + h[5]) / z;
-    double error = dlt::distance(x - q.u, y - q.v);
-    if (error <= threshold) {
-        if (inliers)
-            inliers[model.count] = i;
-        ++model.count;
-        model.error += error;
-    }
+    error = dlt::distance(x - q.u, y - q.v);
+    return error <= threshold;
 }
 
-template <bool Reject = false, bool Measure = false>
-__device__ void score(Model &model, const dlt::Pair *pairs, int count, double threshold,
-                      int *inliers = nullptr, int bound = 0, int *checked = nullptr) {
+__device__ void score(Model &model, const dlt::Pair *pairs, int count, double threshold) {
     model.count = 0;
     model.error = 0;
-    if constexpr (Reject) {
-        for (int i = 0; i < count;) {
-            // An equal count can still win on reprojection error or sample order.
-            if (model.count + (count - i) < bound) {
-                model.count = -1;
-                if constexpr (Measure)
-                    *checked = i;
-                return;
-            }
-            const int stop = i + min(rejection_check_stride, count - i);
-            for (; i < stop; ++i)
-                score_match(model, pairs, i, threshold, inliers);
+    for (int i = 0; i < count; ++i) {
+        double error;
+        if (inlier_error(model.h, pairs[i], threshold, error)) {
+            ++model.count;
+            model.error += error;
         }
-    } else {
-        for (int i = 0; i < count; ++i)
-            score_match(model, pairs, i, threshold, inliers);
     }
-    if constexpr (Measure)
-        *checked = count;
 }
 
-template <bool Reject, bool Measure>
 __device__ __forceinline__ Model evaluate_hypothesis(const dlt::Pair *pairs, int count,
-                                                     Sample sample, double threshold, int bound,
-                                                     HypothesisWork *work, int sample_id) {
+                                                     Sample sample, double threshold) {
     Model candidate{};
-    int checked = 0;
-    const bool fitted = dlt::fit(IndexedPairs{pairs, sample.ids}, 4, candidate.h);
-    if (fitted)
-        score<Reject, Measure>(candidate, pairs, count, threshold, nullptr, bound, &checked);
-    if constexpr (Measure)
-        work[sample_id] = {fitted ? count : 0, checked, candidate.count < 0};
+    if (dlt::fit(IndexedPairs{pairs, sample.ids}, 4, candidate.h))
+        score(candidate, pairs, count, threshold);
     return candidate;
 }
 
-template <int BlockSize, bool Reject, bool Measure>
 __global__ void ransac_block_winners(const dlt::Pair *pairs, int count, const Sample *samples,
-                                    int first, int iterations, double threshold, Model *models,
-                                    const Model *seed, HypothesisWork *work) {
+                                    int iterations, double threshold, Model *models) {
     int i = blockIdx.x * blockDim.x + threadIdx.x;
     Model candidate{};
     ModelRank rank{-1, 0, -1};
     if (i < iterations) {
-        int bound = 0;
-        if constexpr (Reject)
-            bound = seed->count;
-        const int sample_id = first + i;
-        candidate = evaluate_hypothesis<Reject, Measure>(pairs, count, samples[sample_id],
-                                                          threshold, bound, work, sample_id);
-        if (candidate.count >= 0)
-            rank = {candidate.count, candidate.error, i};
+        candidate = evaluate_hypothesis(pairs, count, samples[i], threshold);
+        rank = {candidate.count, candidate.error, i};
     }
     // The last block still participates with inactive ranks for its extra lanes.
-    const int winner = best_in_block<BlockSize>(rank);
-    if (i == winner)
+    if (i == best_in_block<block_size>(rank))
         models[blockIdx.x] = candidate;
-    else if (winner < 0 && threadIdx.x == 0) {
-        // A block can reject every candidate. Write a sentinel for the final reduction.
-        candidate.count = -1;
-        models[blockIdx.x] = candidate;
-    }
 }
 
 __device__ __forceinline__ Model best_model(const Model *models, int model_count) {
@@ -140,64 +89,74 @@ __device__ __forceinline__ Model best_model(const Model *models, int model_count
     return best;
 }
 
-__global__ void ransac_seed_bound(const Model *models, int seed_blocks, Model *seed) {
-    *seed = best_model(models, seed_blocks);
+struct RefitState {
+    Model best;
+    Model refined;
+    bool refined_selected;
+};
+
+__global__ void select_model(const Model *models, int model_count, RefitState *state) {
+    state->best = best_model(models, model_count);
+    state->refined = {};
+    state->refined.count = -1;
+    state->refined_selected = false;
 }
 
-__device__ __forceinline__ Model fit_inliers(const dlt::Pair *pairs, const int *inliers,
-                                             int inlier_count) {
-    Model refined{};
-    if (!dlt::fit(IndexedPairs{pairs, inliers}, inlier_count, refined.h))
-        refined.count = -1;
-    return refined;
+__global__ void mark_inliers(const RefitState *state, bool refining, const dlt::Pair *pairs,
+                             int count, double threshold, int *flags, double *errors) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= count)
+        return;
+    const Model &model = refining ? state->refined : state->best;
+    double error;
+    const bool inlier = state->best.count >= 4 && model.count >= 0 &&
+                        inlier_error(model.h, pairs[i], threshold, error);
+    flags[i] = inlier;
+    if (inlier && refining)
+        errors[i] = error;
 }
 
-__device__ __forceinline__ void finish_refit(Model &best, Model &refined, const dlt::Pair *pairs,
-                                             int count, double threshold, int *inliers) {
-    if (refined.count < 0) {
+__global__ void compact_inliers(const int *flags, const int *offsets, int count, int *inliers) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i < count && flags[i])
+        inliers[offsets[i]] = i;
+}
+
+__device__ double ordered_error_sum(const double *errors, const int *inliers, int count) {
+    double sum = 0;
+    // Preserve the FP64 accumulation order used by the V5 scorer.
+    for (int i = 0; i < count; ++i)
+        sum += errors[inliers[i]];
+    return sum;
+}
+
+__global__ void refit_model(const dlt::Pair *pairs, int count, const int *flags, const int *offsets,
+                            const int *inliers, RefitState *state) {
+    Model &best = state->best;
+    if (best.count < 4)
+        return;
+    best.count = offsets[count - 1] + flags[count - 1];
+    // The winning hypothesis already carries the ordered error sum for these inliers.
+    if (!dlt::fit(IndexedPairs{pairs, inliers}, best.count, state->refined.h)) {
         best.count = -1;
         return;
     }
-    score(refined, pairs, count, threshold);
+    state->refined.count = 0;
+}
+
+__global__ void finish_refit(int count, const int *flags, const int *offsets, const double *errors,
+                              const int *refined_inliers, RefitState *state) {
+    Model &best = state->best;
+    if (best.count < 4)
+        return;
+    Model &refined = state->refined;
+    refined.count = offsets[count - 1] + flags[count - 1];
     if (refined.count >= best.count) {
+        refined.error = ordered_error_sum(errors, refined_inliers, refined.count);
         best = refined;
-        score(best, pairs, count, threshold, inliers);
+        state->refined_selected = true;
     }
     best.error /= best.count;
-}
-
-__global__ void select_and_refit(const Model *models, int model_count, const dlt::Pair *pairs,
-                                 int count, double threshold, Model *out, int *inliers) {
-    Model best = best_model(models, model_count);
-    if (best.count >= 4) {
-        score(best, pairs, count, threshold, inliers);
-        Model refined = fit_inliers(pairs, inliers, best.count);
-        finish_refit(best, refined, pairs, count, threshold, inliers);
-    }
-    *out = best;
-}
-
-// The diagnostic launches the same operations separately so CUDA events can time each one.
-__global__ void profile_select(const Model *models, int model_count, Model *best) {
-    *best = best_model(models, model_count);
-}
-
-__global__ void profile_collect(const dlt::Pair *pairs, int count, double threshold,
-                                Model *best, int *inliers) {
-    if (best->count >= 4)
-        score(*best, pairs, count, threshold, inliers);
-}
-
-__global__ void profile_fit(const dlt::Pair *pairs, const int *inliers, const Model *best,
-                            Model *refined) {
-    if (best->count >= 4)
-        *refined = fit_inliers(pairs, inliers, best->count);
-}
-
-__global__ void profile_score(const dlt::Pair *pairs, int count, double threshold,
-                              Model *best, Model *refined, int *inliers) {
-    if (best->count >= 4)
-        finish_refit(*best, *refined, pairs, count, threshold, inliers);
 }
 } // namespace
 
@@ -220,67 +179,65 @@ HomographyResult homography(const DeviceImage &a, const DeviceImage &b, const Ma
 
     DeviceBuffer<Sample> device_samples(samples.size());
     DeviceBuffer<dlt::Pair> pairs(count);
-    const int seed_count = std::min(seed_hypotheses, p.iterations);
-    const int remaining = p.iterations - seed_count;
-    const int seed_blocks = (seed_count + seed_block_size - 1) / seed_block_size;
-    const int remaining_blocks = blocks(remaining);
-    const int model_count = seed_blocks + remaining_blocks;
-    DeviceBuffer<Model> hypotheses(model_count), best(1);
-    DeviceBuffer<int> inliers(count);
-    DeviceBuffer<HypothesisWork> work(p.profile_ransac ? samples.size() : 0);
+    const int grids = blocks(samples.size());
+    DeviceBuffer<Model> hypotheses(grids);
+    DeviceBuffer<RefitState> state(1);
+    size_t scan_bytes = 0;
+    int *empty = nullptr;
+    CUDA_CHECK(cub::DeviceScan::ExclusiveSum(nullptr, scan_bytes, empty, empty, count));
+    workspace.prepare_inlier_scan(count, scan_bytes);
+    int *flags = workspace.inlier_indices.data();
+    int *offsets = flags + count;
+    int *best_inliers = offsets + count;
+    int *refined_inliers = best_inliers + count;
+    double *errors = workspace.reprojection_errors.data();
+    const int match_blocks = blocks(count);
+
     execution.upload(device_samples.data(), samples.data(), samples.size());
-    auto evaluate = [&](auto measure) {
-        constexpr bool measure_work = decltype(measure)::value;
-        gather_pairs<<<blocks(count), block_size>>>(a.points.data(), b.points.data(), matches,
-                                                    count, pairs.data());
-        ransac_block_winners<seed_block_size, false, measure_work><<<seed_blocks, seed_block_size>>>(
-            pairs.data(), count, device_samples.data(), 0, seed_count, p.reprojection,
-            hypotheses.data(), nullptr, work.data());
-        if (remaining || measure_work)
-            ransac_seed_bound<<<1, 1>>>(hypotheses.data(), seed_blocks, best.data());
-        if (remaining)
-            ransac_block_winners<block_size, true, measure_work><<<remaining_blocks, block_size>>>(
-                pairs.data(), count, device_samples.data(), seed_count, remaining, p.reprojection,
-                hypotheses.data() + seed_blocks, best.data(), work.data());
+    auto evaluate = [&] {
+        gather_pairs<<<match_blocks, block_size>>>(a.points.data(), b.points.data(), matches,
+                                                 count, pairs.data());
+        ransac_block_winners<<<grids, block_size>>>(pairs.data(), count, device_samples.data(),
+            p.iterations, p.reprojection, hypotheses.data());
     };
+    auto select = [&] {
+        select_model<<<1, 1>>>(hypotheses.data(), grids, state.data());
+    };
+    auto collect = [&](bool refining, int *inliers) {
+        mark_inliers<<<match_blocks, block_size>>>(state.data(), refining, pairs.data(), count,
+                                                   p.reprojection, flags, errors);
+        CUDA_CHECK(cub::DeviceScan::ExclusiveSum(workspace.scan_storage.data(), scan_bytes,
+                                                flags, offsets, count));
+        // Each set flag gets a unique destination in match order.
+        compact_inliers<<<match_blocks, block_size>>>(flags, offsets, count, inliers);
+    };
+    auto collect_best = [&] { collect(false, best_inliers); };
+    auto refit = [&] {
+        refit_model<<<1, 1>>>(pairs.data(), count, flags, offsets, best_inliers, state.data());
+    };
+    auto score_refined = [&] {
+        collect(true, refined_inliers);
+        finish_refit<<<1, 1>>>(count, flags, offsets, errors, refined_inliers, state.data());
+    };
+
     if (p.profile_ransac) {
-        DeviceBuffer<Model> refined(1);
-        execution.kernels(Homography, [&] { evaluate(std::true_type{}); });
-        Model seed{};
-        execution.download(&seed, best.data(), 1);
-        std::vector<HypothesisWork> checks(samples.size());
-        execution.download(checks.data(), work.data(), checks.size());
-        workspace.ransac_work = {};
-        workspace.ransac_work.seed_hypotheses = seed_count;
-        workspace.ransac_work.seed_best_inliers = seed.count;
-        for (const auto &check : checks) {
-            workspace.ransac_work.fitted_hypotheses += check.full_checks != 0;
-            workspace.ransac_work.rejected_hypotheses += check.rejected;
-            workspace.ransac_work.full_match_checks += check.full_checks;
-            workspace.ransac_work.executed_match_checks += check.checked_matches;
-        }
-        execution.ransac_step(SelectModel, [&] {
-            profile_select<<<1, 1>>>(hypotheses.data(), model_count, best.data());
-        });
-        execution.ransac_step(CollectInliers, [&] {
-            profile_collect<<<1, 1>>>(pairs.data(), count, p.reprojection, best.data(), inliers.data());
-        });
-        execution.ransac_step(RefitModel, [&] {
-            profile_fit<<<1, 1>>>(pairs.data(), inliers.data(), best.data(), refined.data());
-        });
-        execution.ransac_step(ScoreRefined, [&] {
-            profile_score<<<1, 1>>>(pairs.data(), count, p.reprojection, best.data(), refined.data(),
-                                     inliers.data());
-        });
+        execution.kernels(Homography, evaluate);
+        execution.ransac_step(SelectModel, select);
+        execution.ransac_step(CollectInliers, collect_best);
+        execution.ransac_step(RefitModel, refit);
+        execution.ransac_step(ScoreRefined, score_refined);
     } else {
         execution.kernels(Homography, [&] {
-            evaluate(std::false_type{});
-            select_and_refit<<<1, 1>>>(hypotheses.data(), model_count, pairs.data(), count,
-                                       p.reprojection, best.data(), inliers.data());
+            evaluate();
+            select();
+            collect_best();
+            refit();
+            score_refined();
         });
     }
-    Model fitted{};
-    execution.download(&fitted, best.data(), 1);
+    RefitState final_state{};
+    execution.download(&final_state, state.data(), 1);
+    const Model &fitted = final_state.best;
     if (fitted.count < 0)
         throw std::runtime_error("Invalid or degenerate DLT refit");
     if (fitted.count < 4)
@@ -289,7 +246,8 @@ HomographyResult homography(const DeviceImage &a, const DeviceImage &b, const Ma
     std::copy_n(fitted.h, 9, result.h.begin());
     result.error = fitted.error;
     result.inliers.resize(fitted.count);
-    execution.download(result.inliers.data(), inliers.data(), result.inliers.size());
+    execution.download(result.inliers.data(),
+        final_state.refined_selected ? refined_inliers : best_inliers, result.inliers.size());
     return result;
 }
 

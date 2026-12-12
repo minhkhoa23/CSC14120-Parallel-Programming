@@ -7,6 +7,7 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
+#include <limits>
 #include <numeric>
 #include <optional>
 
@@ -19,13 +20,9 @@ constexpr array<const char *, 6> stage_names{
 constexpr array pipelines{run_v0, run_v1, run_v2, run_v3};
 constexpr int streaming_version = 4;
 constexpr int workspace_version = 5;
-constexpr int early_rejection_version = 6;
+constexpr int inlier_scan_version = 6;
 constexpr array<const char *, 4> ransac_steps{
     "select_ms", "collect_inliers_ms", "refit_ms", "score_refined_ms"
-};
-constexpr array<const char *, 6> ransac_work_fields{
-    "seed_hypotheses", "seed_best_inliers", "fitted_hypotheses",
-    "rejected_hypotheses", "full_match_checks", "executed_match_checks"
 };
 
 struct WorkspaceState {
@@ -75,7 +72,7 @@ int main(int argc, char **argv) {
                     throw runtime_error("Unknown option: " + arg);
             }
         }
-        if (version < 0 || version > early_rejection_version)
+        if (version < 0 || version > inlier_scan_version)
             throw runtime_error("Available versions are 0 through 6");
         if (runs < 1)
             throw runtime_error("Runs must be positive");
@@ -85,14 +82,14 @@ int main(int argc, char **argv) {
         auto a = read_image(argv[1]), b = read_image(argv[2]);
         optional<v4::InputStaging> staging;
         optional<v5::Workspace> workspace;
-        optional<v6::Workspace> pruning_workspace;
+        optional<v6::Workspace> inlier_scan_workspace;
         double stream_setup_ms = 0;
         const bool streams = version >= streaming_version;
         const bool reuse_workspace = version >= workspace_version;
         if (streams) {
             auto begin = chrono::high_resolution_clock::now();
-            if (version == early_rejection_version)
-                pruning_workspace.emplace(a.rgb.size(), b.rgb.size());
+            if (version == inlier_scan_version)
+                inlier_scan_workspace.emplace(a.rgb.size(), b.rgb.size());
             else if (version == workspace_version)
                 workspace.emplace(a.rgb.size(), b.rgb.size());
             else
@@ -102,8 +99,8 @@ int main(int argc, char **argv) {
         }
         PipelineResult result;
         auto pipeline = [&] {
-            if (pruning_workspace)
-                return run_v6(a, b, params, *pruning_workspace, move(result.panorama));
+            if (inlier_scan_workspace)
+                return run_v6(a, b, params, *inlier_scan_workspace, move(result.panorama));
             if (workspace)
                 return run_v5(a, b, params, *workspace, move(result.panorama));
             if (staging)
@@ -114,8 +111,8 @@ int main(int argc, char **argv) {
             const auto read = [](const auto &ws) {
                 return WorkspaceState{ws.device_growths, ws.device_bytes(), ws.host_panorama_prepare_ms};
             };
-            if (pruning_workspace)
-                return read(*pruning_workspace);
+            if (inlier_scan_workspace)
+                return read(*inlier_scan_workspace);
             if (workspace)
                 return read(*workspace);
             return WorkspaceState{};
@@ -143,7 +140,6 @@ int main(int argc, char **argv) {
         double image_h2d = 0, input_preprocess_span = 0;
         double host_panorama_prepare_ms = 0;
         array<double, ransac_steps.size()> ransac_profile{};
-        array<double, ransac_work_fields.size()> ransac_work{};
         for (int run = 0; run < runs; ++run) {
             auto begin = chrono::high_resolution_clock::now();
             auto current = pipeline();
@@ -159,14 +155,6 @@ int main(int argc, char **argv) {
             if (params.profile_ransac) {
                 for (size_t step = 0; step < ransac_profile.size(); ++step)
                     ransac_profile[step] += current.ransac_profile_ms[step] / runs;
-                if (pruning_workspace) {
-                    const auto &w = pruning_workspace->ransac_work;
-                    const array counts{double(w.seed_hypotheses), double(w.seed_best_inliers),
-                        double(w.fitted_hypotheses), double(w.rejected_hypotheses),
-                        double(w.full_match_checks), double(w.executed_match_checks)};
-                    for (size_t field = 0; field < counts.size(); ++field)
-                        ransac_work[field] += counts[field] / runs;
-                }
             }
             result = move(current);
         }
@@ -206,9 +194,6 @@ int main(int argc, char **argv) {
         if (params.profile_ransac)
             for (size_t step = 0; step < ransac_profile.size(); ++step)
                 cout << "RANSAC " << ransac_steps[step] << ": " << ransac_profile[step] << " ms\n";
-        if (params.profile_ransac && pruning_workspace)
-            for (size_t field = 0; field < ransac_work.size(); ++field)
-                cout << "RANSAC " << ransac_work_fields[field] << ": " << ransac_work[field] << '\n';
         if (!metrics.empty()) {
             ofstream out(metrics);
             if (!out)
@@ -238,11 +223,14 @@ int main(int argc, char **argv) {
                 << ",\"min_ms\":" << fastest << ",\"stddev_ms\":" << stddev;
             out << ",\"keypoints\":[" << result.points_a << ',' << result.points_b
                 << "],\"matches\":" << result.matches
-                << ",\"inliers\":" << result.model.inliers.size()
+                << ",\"inliers\":" << result.model.inliers.size() << ",\"inlier_indices\":[";
+            for (size_t i = 0; i < result.model.inliers.size(); ++i)
+                out << (i ? "," : "") << result.model.inliers[i];
+            out << ']' << setprecision(numeric_limits<double>::max_digits10)
                 << ",\"inlier_error_px\":" << result.model.error << ",\"H_B_to_A\":[";
             for (int i = 0; i < 9; ++i)
                 out << (i ? "," : "") << result.model.h[i];
-            out << "],\"panorama_size\":[" << result.panorama.w << ',' << result.panorama.h
+            out << setprecision(12) << "],\"panorama_size\":[" << result.panorama.w << ',' << result.panorama.h
                 << "],\"panorama_origin\":[" << result.panorama.origin[0] << ','
                 << result.panorama.origin[1] << ']';
             if (uses_cuda) {
@@ -271,12 +259,6 @@ int main(int argc, char **argv) {
                 out << ",\"ransac_profile_ms\":{";
                 for (size_t step = 0; step < ransac_profile.size(); ++step)
                     out << (step ? "," : "") << quoted(ransac_steps[step]) << ':' << ransac_profile[step];
-                out << '}';
-            }
-            if (params.profile_ransac && pruning_workspace) {
-                out << ",\"ransac_work\":{";
-                for (size_t field = 0; field < ransac_work.size(); ++field)
-                    out << (field ? "," : "") << quoted(ransac_work_fields[field]) << ':' << ransac_work[field];
                 out << '}';
             }
             out << "}\n";
