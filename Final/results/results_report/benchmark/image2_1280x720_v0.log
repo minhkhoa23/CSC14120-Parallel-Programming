@@ -1,0 +1,8 @@
+V0 CPU, 5 timed runs after warm-up
+Stage 1 (Preprocess): 474.526 ms
+Stage 2 (DoG detection): 34.1487 ms
+Stage 3 (BRIEF): 8.11305 ms
+Stage 4 (Hamming matching): 258.621 ms
+Stage 5 (RANSAC / DLT): 328.972 ms
+Stage 6 (Warp & blend): 104.25 ms
+End-to-end excluding disk I/O: 1210.5 ms (min 1119.88 ms, stddev 144.528 ms)

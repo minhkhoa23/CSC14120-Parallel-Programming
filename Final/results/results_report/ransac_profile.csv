@@ -1,0 +1,9 @@
+﻿GPU,Độ phân giải,Cặp,Phiên bản,Bước,ms
+Tesla T4,3840x2160,1,V5,select_ms,0.0253567997366
+Tesla T4,3840x2160,1,V5,collect_inliers_ms,2.28273277283
+Tesla T4,3840x2160,1,V5,refit_ms,3.26151680946
+Tesla T4,3840x2160,1,V5,score_refined_ms,2.27130875587
+Tesla T4,3840x2160,1,V6,select_ms,0.0322815999389
+Tesla T4,3840x2160,1,V6,collect_inliers_ms,0.0342911995947
+Tesla T4,3840x2160,1,V6,refit_ms,3.86613764763
+Tesla T4,3840x2160,1,V6,score_refined_ms,0.039078399539

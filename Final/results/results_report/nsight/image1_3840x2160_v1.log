@@ -1,0 +1,126 @@
+V1 Tesla T4, 5 timed runs after warm-up
+Stage 1 (Preprocess): 11.6298 ms
+Stage 2 (DoG detection): 4.82973 ms
+Stage 3 (BRIEF): 0.85753 ms
+Stage 4 (Hamming matching): 1.45957 ms
+Stage 5 (RANSAC / DLT): 35.1706 ms
+Stage 6 (Warp & blend): 21.779 ms
+Total GPU kernel time: 75.7262 ms
+Total H2D + D2H transfer time: 24.2809 ms
+End-to-end excluding disk I/O: 146.217 ms (min 141.265 ms, stddev 6.46885 ms)
+Collecting data...
+Generating '/tmp/nsys-report-cdbe.qdstrm'
+
+[1/1] [0%                          ] image1_3840x2160_v1.nsys-rep
+[1/1] [0%                          ] image1_3840x2160_v1.nsys-rep
+[1/1] [==================76%       ] image1_3840x2160_v1.nsys-rep
+[1/1] [==================77%       ] image1_3840x2160_v1.nsys-rep
+[1/1] [===================79%      ] image1_3840x2160_v1.nsys-rep
+[1/1] [===================80%      ] image1_3840x2160_v1.nsys-rep
+[1/1] [===================81%      ] image1_3840x2160_v1.nsys-rep
+[1/1] [===================82%      ] image1_3840x2160_v1.nsys-rep
+[1/1] [========================100%] image1_3840x2160_v1.nsys-rep
+[1/1] [========================100%] image1_3840x2160_v1.nsys-rep
+Generated:
+	/content/stitch_all_20261214_192923_917801/nsight/image1_3840x2160_v1.nsys-rep
+
+Processing 2185 events: [1%                                                    ]
+Processing 2185 events: [2%                                                    ]
+Processing 2185 events: [3%                                                    ]
+Processing 2185 events: [4%                                                    ]
+Processing 2185 events: [5%                                                    ]
+Processing 2185 events: [=6%                                                   ]
+Processing 2185 events: [=7%                                                   ]
+Processing 2185 events: [==8%                                                  ]
+Processing 2185 events: [==9%                                                  ]
+Processing 2185 events: [==10%                                                 ]
+Processing 2185 events: [==11%                                                 ]
+Processing 2185 events: [===12%                                                ]
+Processing 2185 events: [====13%                                               ]
+Processing 2185 events: [====14%                                               ]
+Processing 2185 events: [=====15%                                              ]
+Processing 2185 events: [=====16%                                              ]
+Processing 2185 events: [======17%                                             ]
+Processing 2185 events: [======18%                                             ]
+Processing 2185 events: [=======19%                                            ]
+Processing 2185 events: [=======20%                                            ]
+Processing 2185 events: [========21%                                           ]
+Processing 2185 events: [========22%                                           ]
+Processing 2185 events: [=========23%                                          ]
+Processing 2185 events: [=========24%                                          ]
+Processing 2185 events: [==========25%                                         ]
+Processing 2185 events: [===========26%                                        ]
+Processing 2185 events: [===========27%                                        ]
+Processing 2185 events: [============28%                                       ]
+Processing 2185 events: [============29%                                       ]
+Processing 2185 events: [=============30%                                      ]
+Processing 2185 events: [=============31%                                      ]
+Processing 2185 events: [==============32%                                     ]
+Processing 2185 events: [==============33%                                     ]
+Processing 2185 events: [===============34%                                    ]
+Processing 2185 events: [===============35%                                    ]
+Processing 2185 events: [================36%                                   ]
+Processing 2185 events: [================37%                                   ]
+Processing 2185 events: [=================38%                                  ]
+Processing 2185 events: [==================39%                                 ]
+Processing 2185 events: [==================40%                                 ]
+Processing 2185 events: [===================41%                                ]
+Processing 2185 events: [===================42%                                ]
+Processing 2185 events: [====================43%                               ]
+Processing 2185 events: [====================44%                               ]
+Processing 2185 events: [=====================45%                              ]
+Processing 2185 events: [=====================46%                              ]
+Processing 2185 events: [======================47%                             ]
+Processing 2185 events: [======================48%                             ]
+Processing 2185 events: [=======================49%                            ]
+Processing 2185 events: [========================50%                           ]
+Processing 2185 events: [========================51%                           ]
+Processing 2185 events: [=========================52%                          ]
+Processing 2185 events: [=========================53%                          ]
+Processing 2185 events: [==========================54%                         ]
+Processing 2185 events: [==========================55%                         ]
+Processing 2185 events: [===========================56%                        ]
+Processing 2185 events: [===========================57%                        ]
+Processing 2185 events: [============================58%                       ]
+Processing 2185 events: [============================59%                       ]
+Processing 2185 events: [=============================60%                      ]
+Processing 2185 events: [=============================61%                      ]
+Processing 2185 events: [==============================62%                     ]
+Processing 2185 events: [===============================63%                    ]
+Processing 2185 events: [===============================64%                    ]
+Processing 2185 events: [================================65%                   ]
+Processing 2185 events: [================================66%                   ]
+Processing 2185 events: [=================================67%                  ]
+Processing 2185 events: [=================================68%                  ]
+Processing 2185 events: [==================================69%                 ]
+Processing 2185 events: [==================================70%                 ]
+Processing 2185 events: [===================================71%                ]
+Processing 2185 events: [===================================72%                ]
+Processing 2185 events: [====================================73%               ]
+Processing 2185 events: [====================================74%               ]
+Processing 2185 events: [=====================================75%              ]
+Processing 2185 events: [======================================76%             ]
+Processing 2185 events: [======================================77%             ]
+Processing 2185 events: [=======================================78%            ]
+Processing 2185 events: [=======================================79%            ]
+Processing 2185 events: [========================================80%           ]
+Processing 2185 events: [========================================81%           ]
+Processing 2185 events: [=========================================82%          ]
+Processing 2185 events: [=========================================83%          ]
+Processing 2185 events: [==========================================84%         ]
+Processing 2185 events: [==========================================85%         ]
+Processing 2185 events: [===========================================86%        ]
+Processing 2185 events: [===========================================87%        ]
+Processing 2185 events: [============================================88%       ]
+Processing 2185 events: [=============================================89%      ]
+Processing 2185 events: [=============================================90%      ]
+Processing 2185 events: [==============================================91%     ]
+Processing 2185 events: [==============================================92%     ]
+Processing 2185 events: [===============================================93%    ]
+Processing 2185 events: [===============================================94%    ]
+Processing 2185 events: [================================================95%   ]
+Processing 2185 events: [================================================96%   ]
+Processing 2185 events: [=================================================97%  ]
+Processing 2185 events: [=================================================98%  ]
+Processing 2185 events: [==================================================99% ]
+Processing 2185 events: [==================================================100%]

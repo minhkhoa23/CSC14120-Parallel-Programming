@@ -1,0 +1,10 @@
+V2 Tesla T4, 5 timed runs after warm-up
+Stage 1 (Preprocess): 1.11991 ms
+Stage 2 (DoG detection): 0.5408 ms
+Stage 3 (BRIEF): 0.174656 ms
+Stage 4 (Hamming matching): 0.345139 ms
+Stage 5 (RANSAC / DLT): 22.6486 ms
+Stage 6 (Warp & blend): 2.83891 ms
+Total GPU kernel time: 27.6681 ms
+Total H2D + D2H transfer time: 2.85617 ms
+End-to-end excluding disk I/O: 37.4004 ms (min 36.3031 ms, stddev 1.05471 ms)

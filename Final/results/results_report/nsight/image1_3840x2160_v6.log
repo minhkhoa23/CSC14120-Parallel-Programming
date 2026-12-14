@@ -1,0 +1,129 @@
+V6 Tesla T4, 5 timed runs after warm-up
+Stage 1 (Preprocess): 12.735 ms
+Stage 2 (DoG detection): 4.40939 ms
+Stage 3 (BRIEF): 0.559635 ms
+Stage 4 (Hamming matching): 1.04799 ms
+Stage 5 (RANSAC / DLT): 28.8719 ms
+Stage 6 (Warp & blend): 22.2731 ms
+Total GPU kernel time: 69.897 ms
+Total H2D + D2H transfer time: 14.9698 ms
+RGB H2D on both streams (sum): 4.82403 ms
+RGB H2D + preprocessing (elapsed): 14.2006 ms
+One-time stream and pinned buffer setup: 502.374 ms
+Host panorama preparation: 6.04e-05 ms
+V6 workspace growths during measurement: 0
+V6 cached device scratch: 376427599 bytes
+End-to-end excluding disk I/O: 95.8671 ms (min 93.3765 ms, stddev 3.72282 ms)
+Collecting data...
+Generating '/tmp/nsys-report-9ee4.qdstrm'
+
+[1/1] [0%                          ] image1_3840x2160_v6.nsys-rep
+[1/1] [0%                          ] image1_3840x2160_v6.nsys-rep
+[1/1] [5%                          ] image1_3840x2160_v6.nsys-rep
+[1/1] [===================81%      ] image1_3840x2160_v6.nsys-rep
+[1/1] [===================82%      ] image1_3840x2160_v6.nsys-rep
+[1/1] [========================100%] image1_3840x2160_v6.nsys-rep
+[1/1] [========================100%] image1_3840x2160_v6.nsys-rep
+Generated:
+	/content/stitch_all_20261214_192923_917801/nsight/image1_3840x2160_v6.nsys-rep
+
+Processing 2265 events: [1%                                                    ]
+Processing 2265 events: [2%                                                    ]
+Processing 2265 events: [3%                                                    ]
+Processing 2265 events: [4%                                                    ]
+Processing 2265 events: [5%                                                    ]
+Processing 2265 events: [=6%                                                   ]
+Processing 2265 events: [=7%                                                   ]
+Processing 2265 events: [==8%                                                  ]
+Processing 2265 events: [==9%                                                  ]
+Processing 2265 events: [==10%                                                 ]
+Processing 2265 events: [==11%                                                 ]
+Processing 2265 events: [===12%                                                ]
+Processing 2265 events: [====13%                                               ]
+Processing 2265 events: [====14%                                               ]
+Processing 2265 events: [=====15%                                              ]
+Processing 2265 events: [=====16%                                              ]
+Processing 2265 events: [======17%                                             ]
+Processing 2265 events: [======18%                                             ]
+Processing 2265 events: [=======19%                                            ]
+Processing 2265 events: [=======20%                                            ]
+Processing 2265 events: [========21%                                           ]
+Processing 2265 events: [========22%                                           ]
+Processing 2265 events: [=========23%                                          ]
+Processing 2265 events: [=========24%                                          ]
+Processing 2265 events: [==========25%                                         ]
+Processing 2265 events: [===========26%                                        ]
+Processing 2265 events: [===========27%                                        ]
+Processing 2265 events: [============28%                                       ]
+Processing 2265 events: [============29%                                       ]
+Processing 2265 events: [=============30%                                      ]
+Processing 2265 events: [=============31%                                      ]
+Processing 2265 events: [==============32%                                     ]
+Processing 2265 events: [==============33%                                     ]
+Processing 2265 events: [===============34%                                    ]
+Processing 2265 events: [===============35%                                    ]
+Processing 2265 events: [================36%                                   ]
+Processing 2265 events: [================37%                                   ]
+Processing 2265 events: [=================38%                                  ]
+Processing 2265 events: [==================39%                                 ]
+Processing 2265 events: [==================40%                                 ]
+Processing 2265 events: [===================41%                                ]
+Processing 2265 events: [===================42%                                ]
+Processing 2265 events: [====================43%                               ]
+Processing 2265 events: [====================44%                               ]
+Processing 2265 events: [=====================45%                              ]
+Processing 2265 events: [=====================46%                              ]
+Processing 2265 events: [======================47%                             ]
+Processing 2265 events: [======================48%                             ]
+Processing 2265 events: [=======================49%                            ]
+Processing 2265 events: [========================50%                           ]
+Processing 2265 events: [========================51%                           ]
+Processing 2265 events: [=========================52%                          ]
+Processing 2265 events: [=========================53%                          ]
+Processing 2265 events: [==========================54%                         ]
+Processing 2265 events: [==========================55%                         ]
+Processing 2265 events: [===========================56%                        ]
+Processing 2265 events: [===========================57%                        ]
+Processing 2265 events: [============================58%                       ]
+Processing 2265 events: [============================59%                       ]
+Processing 2265 events: [=============================60%                      ]
+Processing 2265 events: [=============================61%                      ]
+Processing 2265 events: [==============================62%                     ]
+Processing 2265 events: [===============================63%                    ]
+Processing 2265 events: [===============================64%                    ]
+Processing 2265 events: [================================65%                   ]
+Processing 2265 events: [================================66%                   ]
+Processing 2265 events: [=================================67%                  ]
+Processing 2265 events: [=================================68%                  ]
+Processing 2265 events: [==================================69%                 ]
+Processing 2265 events: [==================================70%                 ]
+Processing 2265 events: [===================================71%                ]
+Processing 2265 events: [===================================72%                ]
+Processing 2265 events: [====================================73%               ]
+Processing 2265 events: [====================================74%               ]
+Processing 2265 events: [=====================================75%              ]
+Processing 2265 events: [======================================76%             ]
+Processing 2265 events: [======================================77%             ]
+Processing 2265 events: [=======================================78%            ]
+Processing 2265 events: [=======================================79%            ]
+Processing 2265 events: [========================================80%           ]
+Processing 2265 events: [========================================81%           ]
+Processing 2265 events: [=========================================82%          ]
+Processing 2265 events: [=========================================83%          ]
+Processing 2265 events: [==========================================84%         ]
+Processing 2265 events: [==========================================85%         ]
+Processing 2265 events: [===========================================86%        ]
+Processing 2265 events: [===========================================87%        ]
+Processing 2265 events: [============================================88%       ]
+Processing 2265 events: [=============================================89%      ]
+Processing 2265 events: [=============================================90%      ]
+Processing 2265 events: [==============================================91%     ]
+Processing 2265 events: [==============================================92%     ]
+Processing 2265 events: [===============================================93%    ]
+Processing 2265 events: [===============================================94%    ]
+Processing 2265 events: [================================================95%   ]
+Processing 2265 events: [================================================96%   ]
+Processing 2265 events: [=================================================97%  ]
+Processing 2265 events: [=================================================98%  ]
+Processing 2265 events: [==================================================99% ]
+Processing 2265 events: [==================================================100%]
