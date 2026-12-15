@@ -116,6 +116,10 @@
     \end{itemize}
 \end{frame}
 
+\begin{frame}{V1 -- Code: một thread cho một phần tử}
+    \codefigure{v1_code.png}
+\end{frame}
+
 \begin{frame}{V1 -- Basic CUDA Pipeline}
     \small
     \begin{tabular}{@{}ll@{}}
@@ -156,6 +160,10 @@
     \end{itemize}
 \end{frame}
 
+\begin{frame}{V2 -- Code: chọn mô hình bằng warp shuffle}
+    \codefigure{v2_code.png}
+\end{frame}
+
 \begin{frame}{V2 -- Warp-Shuffle RANSAC Selection}
     \begin{enumerate}
         \item Mỗi thread ước lượng và chấm điểm một giả thuyết.
@@ -190,6 +198,10 @@
         \item Chia ảnh thành tile để dùng lại pixel trong shared memory.
               Các block đọc trọng số từ constant memory.
     \end{itemize}
+\end{frame}
+
+\begin{frame}{V3 -- Code: tile Gaussian trong shared memory}
+    \codefigure{v3_code.png}
 \end{frame}
 
 \begin{frame}{V3 -- Gaussian Tiling}
@@ -228,6 +240,10 @@
         \item Dùng hai CUDA stream và bộ đệm pinned để chép ảnh $B$
               trong lúc GPU tiền xử lý ảnh $A$.
     \end{itemize}
+\end{frame}
+
+\begin{frame}{V4 -- Code: hai stream và bộ đệm pinned}
+    \codefigure{v4_code.png}
 \end{frame}
 
 \begin{frame}{V4 -- Dual-Stream Upload and Preprocessing}
@@ -277,6 +293,10 @@
     \end{itemize}
 \end{frame}
 
+\begin{frame}{V5 -- Code: tái sử dụng bộ đệm}
+    \codefigure{v5_code.png}
+\end{frame}
+
 \begin{frame}{V5 -- Buffer Reuse}
     \begin{itemize}
         \item \textbf{Panorama trên host.} Dùng lại vùng chứa RGB
@@ -308,6 +328,10 @@
         \item Ở V5, một thread thu inlier, giải lại DLT và chấm mô hình sau tinh chỉnh.
         \item V6 song song hóa việc chấm từng match và gom inlier bằng prefix sum.
     \end{itemize}
+\end{frame}
+
+\begin{frame}{V6 -- Code: gom inlier bằng prefix sum}
+    \codefigure{v6_code.png}
 \end{frame}
 
 \begin{frame}{V6 -- Prefix-Sum Inlier Compaction}

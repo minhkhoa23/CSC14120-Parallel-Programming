@@ -5,7 +5,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{xcolor}
 \usepackage[T5]{fontenc}
-% \usepackage[vietnam]{babel}
+\usepackage[vietnamese]{babel}
 % \usepackage{helvet} % Font sans-serif dễ đọc cho slide
 
 % --- Các gói hỗ trợ ---
@@ -75,6 +75,10 @@
     {\centering\includegraphics[width=\linewidth,height=#1,keepaspectratio]{img/#2}\par}%
 }
 
+\newcommand{\codefigure}[2][0.80\textheight]{%
+    {\centering\includegraphics[width=\linewidth,height=#1,keepaspectratio]{img/code/#2}\par}%
+}
+
 % --- Thông tin bài báo cáo ---
 \title{\textbf{PARALLEL PROGRAMMING}}
 \subtitle{FINAL PROJECT}
@@ -108,13 +112,13 @@
 \input{overview_approach.tex}
 \input{results_analysis.tex}
 \input{optimizations_lessons.tex}
-
+\input{results_appendix.tex}
 
 \begin{frame}{References}
     \small
     \begin{itemize}
         \item \textbf{Kết quả và hình minh họa.} Báo cáo đồ án, phiên benchmark
-              Colab Tesla T4 ngày 15/12/2026 và trace Nsight Systems.
+              trên Google Colab Tesla T4 và trace bằng Nsight Systems.
         \item M.~A. Fischler và R.~C. Bolles.
               \emph{Random Sample Consensus}, 1981.
         \item D.~G. Lowe. \emph{Distinctive Image Features from
@@ -128,6 +132,6 @@
 \end{frame}
 
 \appendix
-\input{results_appendix.tex}
+
 
 \end{document}
