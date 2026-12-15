@@ -60,25 +60,68 @@
 
 \subsection{Preprocessing}
 \begin{frame}{Preprocessing}
-    \begin{itemize}
-        \item Chuyển từng ảnh RGB sang ảnh xám để phát hiện và mô tả đặc trưng.
-        \item Tạo 5 mức Gaussian từ cùng ảnh xám, với
-              $\sigma \in \{1,\sqrt{2},2,2\sqrt{2},4\}$.
-        \item Tách phép lọc thành một lượt ngang và một lượt dọc.
-              Với kernel rộng $k$, mỗi pixel cần $2k$ số hạng qua hai lượt.
-    \end{itemize}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{0.51\textwidth}
+            \centering
+            % Lấy vùng minh họa ảnh gốc và chồng ảnh Gaussian.
+            \includegraphics[
+                trim=128bp 14bp 380bp 249bp,clip,
+                width=\linewidth,height=0.57\textheight,keepaspectratio
+            ]{img/method_gaussian_scale.png}\par
+            \smallskip
+            {\footnotesize Ảnh ở các mức làm trơn Gaussian.}
+        \end{column}
+        \begin{column}{0.45\textwidth}
+            \begin{itemize}
+                \item Chuyển từng ảnh RGB sang ảnh xám.
+                \item Tạo 5 mức Gaussian ở cùng kích thước ảnh,
+                      với $\sigma \in \{1,\sqrt{2},2,2\sqrt{2},4\}$.
+                \item Lọc theo chiều ngang rồi chiều dọc.
+                      Với kernel rộng $k$, mỗi pixel cần
+                      $2k$ số hạng qua hai lượt.
+            \end{itemize}
+        \end{column}
+    \end{columns}
 \end{frame}
 
 \subsection{Keypoint Detection}
 \begin{frame}{Keypoint Detection}
-    \begin{itemize}
-        \item Trừ hai mức Gaussian liên tiếp để tạo 4 mức DoG.
-        \item Tìm cực trị ở hai mức DoG giữa bằng cách so sánh
-              với 26 láng giềng theo vị trí và mức làm trơn.
-        \item Bỏ điểm có $|\mathrm{DoG}|<0{,}03$ và dùng Hessian
-              để lọc đáp ứng mạnh dọc theo cạnh.
-        \item Giữ tối đa $4\,000$ điểm có $|\mathrm{DoG}|$ lớn nhất trên mỗi ảnh.
-    \end{itemize}
+    \centering
+    % Phần dưới minh họa đúng 5 mức Gaussian và 4 mức DoG.
+    \includegraphics[
+        trim=0bp 0bp 0bp 205bp,clip,
+        width=\linewidth,height=0.65\textheight,keepaspectratio
+    ]{img/method_dog_scales.png}\par
+    \smallskip
+    Trừ hai mức Gaussian liên tiếp để tạo 4 mức DoG.
+    \[
+        D_s = G_{s+1} - G_s.
+    \]
+\end{frame}
+
+\begin{frame}{Keypoint Detection -- DoG Extrema}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{0.45\textwidth}
+            \centering
+            % Dùng phần (b) để minh họa lân cận quanh điểm ứng viên.
+            \includegraphics[
+                trim=925bp 19bp 12bp 222bp,clip,
+                width=\linewidth,height=0.62\textheight,keepaspectratio
+            ]{img/method_dog_extrema.png}\par
+            \smallskip
+            {\footnotesize Điểm ứng viên ở giữa ba mức DoG.}
+        \end{column}
+        \begin{column}{0.51\textwidth}
+            \begin{itemize}
+                \item Xét hai mức DoG giữa. So sánh với 26 láng giềng,
+                      gồm 8 điểm cùng mức và 9 điểm ở mỗi mức kề.
+                \item Bỏ điểm có $|\mathrm{DoG}|<0{,}03$ và dùng Hessian
+                      để lọc các đáp ứng mạnh dọc theo cạnh.
+                \item Giữ tối đa $4\,000$ điểm có $|\mathrm{DoG}|$
+                      lớn nhất trên mỗi ảnh.
+            \end{itemize}
+        \end{column}
+    \end{columns}
 \end{frame}
 
 \subsection{Description}
@@ -93,33 +136,82 @@
 
 \subsection{Matching}
 \begin{frame}{Matching}
-    \begin{itemize}
-        \item Với mỗi descriptor của ảnh $A$, tìm hai ứng viên gần nhất trong ảnh $B$.
-        \item Khoảng cách Hamming được tính bằng XOR và đếm số bit khác nhau.
-        \item Gọi $d_1$ và $d_2$ là hai khoảng cách nhỏ nhất.
-              Lowe's ratio test giữ ứng viên đầu khi $d_2>0$ và $d_1<0{,}8\,d_2$.
-    \end{itemize}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            \centering
+            \includegraphics[
+                width=\linewidth,height=0.65\textheight,keepaspectratio
+            ]{img/method_hamming_matching.png}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{itemize}
+                \item Với mỗi descriptor của ảnh $A$, duyệt các descriptor
+                      của ảnh $B$ để tìm hai ứng viên gần nhất.
+                \item Tính khoảng cách Hamming bằng XOR và đếm số bit khác nhau.
+                \item Lowe's ratio test giữ ứng viên đầu
+                      khi $d_2>0$ và $d_1<0{,}8\,d_2$,
+                      với $d_1,d_2$ là hai khoảng cách nhỏ nhất.
+            \end{itemize}
+        \end{column}
+    \end{columns}
 \end{frame}
 
 \subsection{Homography}
 \begin{frame}{Homography}
-    \begin{itemize}
-        \item Ước lượng $H_{B\to A}$ để chiếu ảnh $B$ về hệ tọa độ của ảnh $A$.
-        \item Chạy $10\,000$ vòng RANSAC. Mỗi vòng lấy 4 cặp ghép
-              để ước lượng một mô hình bằng DLT có chuẩn hóa tọa độ.
-        \item Một cặp là inlier nếu sai số chiếu lại tối đa 3 pixel.
-              Ưu tiên mô hình có nhiều inlier nhất, rồi xét tổng sai số khi hòa.
-        \item Dùng tập inlier của mô hình thắng để ước lượng lại homography.
-    \end{itemize}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{0.54\textwidth}
+            \centering
+            \includegraphics[
+                width=\linewidth,height=0.64\textheight,keepaspectratio
+            ]{img/method_homography_projection.png}\par
+            \smallskip
+            {\footnotesize Phép chiếu từ một mặt phẳng trong cảnh lên mặt ảnh.}
+        \end{column}
+        \begin{column}{0.42\textwidth}
+            Ma trận $H_{B\to A}$ đưa điểm từ ảnh $B$ về hệ tọa độ của ảnh $A$.
+            Với tọa độ đồng nhất,
+            \[
+                \tilde{\mathbf p}_A
+                \sim H_{B\to A}\,\tilde{\mathbf p}_B.
+            \]
+            Mô hình phù hợp khi cảnh gần phẳng hoặc khi máy ảnh
+            xoay quanh tâm chiếu.
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Homography -- RANSAC}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{0.47\textwidth}
+            \centering
+            \includegraphics[
+                width=\linewidth,height=0.62\textheight,keepaspectratio
+            ]{img/method_ransac_example.png}\par
+            \smallskip
+            {\footnotesize Ví dụ RANSAC khi khớp một đường thẳng.}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \begin{itemize}
+                \item Chạy $10\,000$ vòng. Mỗi vòng lấy 4 cặp ghép
+                      để ước lượng homography bằng DLT có chuẩn hóa tọa độ.
+                \item Cặp có sai số chiếu lại tối đa 3 pixel là inlier.
+                \item Ưu tiên mô hình có nhiều inlier nhất.
+                      Nếu hòa, chọn tổng sai số inlier thấp hơn.
+                      Dùng tập inlier của mô hình thắng để ước lượng lại.
+            \end{itemize}
+        \end{column}
+    \end{columns}
 \end{frame}
 
 \subsection{Warping and Blending}
 \begin{frame}{Warping and Blending}
+    \benchmarkfigure[0.49\textheight]{method_warping_example.png}
+    \smallskip
     \begin{itemize}
-        \item Tạo khung panorama bao phủ ảnh $A$ và ảnh $B$ sau phép chiếu.
-        \item Với mỗi pixel đầu ra, dùng $H_{B\to A}^{-1}$ để tìm tọa độ nguồn
-              trong ảnh $B$ rồi lấy màu bằng nội suy song tuyến tính.
-        \item Trong vùng chồng lấp, feather blending tăng trọng số của mỗi ảnh
-              theo khoảng cách tới mép gần nhất của ảnh đó.
+        \item \textbf{Warp ngược.} Xác định khung bao của hai ảnh. Với mỗi pixel
+              panorama, dùng $H_{B\to A}^{-1}$ để tìm vị trí nguồn trong ảnh $B$,
+              rồi lấy màu bằng nội suy song tuyến tính.
+        \item \textbf{Feather blending.} Trong vùng chồng lấp, pixel càng xa
+              mép gần nhất của ảnh nguồn thì ảnh đó có trọng số càng lớn.
     \end{itemize}
 \end{frame}
