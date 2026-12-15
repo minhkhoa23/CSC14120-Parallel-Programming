@@ -1,0 +1,130 @@
+\documentclass[10pt, aspectratio=169]{beamer}
+
+% --- Cấu hình Tiếng Việt và Font ---
+% \usepackage{fontspec}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\usepackage[T5]{fontenc}
+% \usepackage[vietnam]{babel}
+% \usepackage{helvet} % Font sans-serif dễ đọc cho slide
+
+% --- Các gói hỗ trợ ---
+\usepackage{amsmath, amsfonts, amssymb} % Toán học
+\usepackage{booktabs} % Kẻ bảng đẹp
+\usepackage{graphicx} % Chèn ảnh
+\usepackage{tikz} % Vẽ sơ đồ
+\usetikzlibrary{shapes, arrows, positioning}
+\usetikzlibrary{
+    positioning,
+    arrows.meta,
+    shapes.geometric,
+    shapes.symbols,
+    fit,
+    backgrounds,
+    calc,
+    shadows.blur
+}
+% Keep the current deck buildable even when the optional transparent package
+% is not installed. The command is only used by the currently disabled NP
+% proof slides.
+\IfFileExists{transparent.sty}{\usepackage{transparent}}{\newcommand{\transparent}[1]{}}
+\definecolor{myblue}{RGB}{52,152,219}
+\definecolor{mygreen}{RGB}{46,204,113}
+\definecolor{myorange}{RGB}{243,156,18}
+\definecolor{mygray}{RGB}{240,240,240}
+
+\tikzset{
+    block/.style={
+        rectangle,
+        rounded corners=3mm,
+        minimum width=3.2cm,
+        minimum height=0.6cm,
+        draw=#1!80,
+        very thick,
+        fill=#1!12,
+        blur shadow,
+        align=center,
+        font=\sffamily\footnotesize
+    },
+    line/.style={
+        -{Latex[length=3mm]},
+        thick
+    }
+}
+\usepackage{listings} % Chèn code (nếu cần)
+\usepackage{caption}
+\usepackage{array}
+\usepackage{makecell}
+\setcellgapes{2pt}
+
+% --- Theme và Màu sắc ---
+\usetheme{Frankfurt}
+\usecolortheme{crane}
+% Tùy chỉnh footer cho gọn
+\setbeamertemplate{navigation symbols}{} 
+\setbeamertemplate{footline}[frame number]
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+
+\AtBeginSection[]
+{
+  \begin{frame}[plain, noframenumbering]
+  \frametitle{Contents}
+  \tableofcontents[currentsection]
+  \end{frame}
+}
+
+\AtBeginSubsection[]
+{
+  \begin{frame}[plain, noframenumbering]
+    \frametitle{Contents}
+    \tableofcontents[currentsection,currentsubsection,subsectionstyle=show/shaded/hide]
+  \end{frame}
+}
+
+% --- Thông tin bài báo cáo ---
+\title{\textbf{PARALLEL PROGRAMMING}}
+\subtitle{FINAL PROJECT}
+\author{
+    Nguyễn Ngọc Cảnh\footnote{23127161}, Lê Minh Đức\footnote{23127351}, Thái Minh Khoa\footnote{23127394} \\
+}
+\institute{Faculty of Information Technology\\University of Science - VNUHCM}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}[plain, noframenumbering]
+  \titlepage
+\end{frame}
+
+\begin{frame}[plain, noframenumbering]{Contents}
+  \tableofcontents
+\end{frame}
+
+% Content
+\input{overview_approach.tex}
+\input{results_analysis.tex}
+\input{optimizations_lessons.tex}
+
+
+\setbeamertemplate{bibliography item}{\insertbiblabel}
+\begin{frame}[allowframebreaks]{References}
+\scriptsize
+\begin{thebibliography}{9}
+
+\bibitem{paper1}
+H. Björklund, J. Björklund, and N. Zechner,
+\newblock \emph{Compression of Finite-State Automata through Failure Transitions},
+\newblock Theoretical Computer Science, vol. 557, pp. 87--100, 2014.
+\newblock DOI: \url{https://doi.org/10.1016/j.tcs.2014.09.007}
+
+\bibitem{paper2}
+D. G. Kourie, B. W. Watson, L. G. W. A. Cleophas, and F. Venter,
+\newblock \emph{Failure Deterministic Finite Automata},
+\newblock Proceedings of the Prague Stringology Conference (PSC), pp. 28--41, 2012.
+\newblock Available at: \url{https://www.researchgate.net/publication/267708016_Failure_Deterministic_Finite_Automata}
+
+
+\end{thebibliography}
+\end{frame}
+
+\end{document}
