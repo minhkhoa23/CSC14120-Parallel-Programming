@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.4)  15 DEC 2026 07:44
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.4)  15 DEC 2026 08:29
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1049,13 +1049,13 @@ Dictionary: translator-theorem-dictionary, Language: English
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: End \AtBeginDocument code.
  (./main.nav)
-Overfull \hbox (113.77008pt too wide) detected at line 93
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 93
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 
-Overfull \hbox (113.77008pt too wide) detected at line 97
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 97
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 LaTeX Font Info:    Trying to load font information for U+msa on input line 97.
@@ -1089,481 +1089,546 @@ LaTeX Font Warning: Font shape `T5/cmss/m/it' in size <6> not available
 [1
 
 {c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
-Overfull \hbox (113.77008pt too wide) detected at line 101
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 101
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 (./main.toc) [2
 
 ] (./overview_approach.tex
-Overfull \hbox (113.77008pt too wide) detected at line 1
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 1
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 (./main.toc) [3
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 12
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 12
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
-<img/pipeline_panorama_image.png, id=485, 1438.6247pt x 664.73344pt>
+<img/pipeline_panorama_image.png, id=498, 1438.6247pt x 664.73344pt>
 File: img/pipeline_panorama_image.png Graphic file (type png)
 <use img/pipeline_panorama_image.png>
 Package pdftex.def Info: img/pipeline_panorama_image.png  used on input line 12.
 (pdftex.def)             Requested size: 380.13615pt x 175.64638pt.
 
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 [4
 
  <./img/pipeline_panorama_image.png>]
-Overfull \hbox (113.77008pt too wide) detected at line 14
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 14
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 (./main.toc) [5
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 56
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 56
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 
 LaTeX Font Warning: Font shape `T5/cmss/m/it' in size <9> not available
 (Font)              Font shape `T5/cmss/m/sl' tried instead on input line 56.
 
-<img/image1_left_1280x720.jpg, id=698, 1284.8pt x 722.7pt>
+<img/image1_left_1280x720.jpg, id=728, 1284.8pt x 722.7pt>
 File: img/image1_left_1280x720.jpg Graphic file (type jpg)
 <use img/image1_left_1280x720.jpg>
 Package pdftex.def Info: img/image1_left_1280x720.jpg  used on input line 56.
 (pdftex.def)             Requested size: 128.10419pt x 72.05368pt.
-<img/image2_left_1280x720.jpg, id=699, 1284.8pt x 722.7pt>
+<img/image2_left_1280x720.jpg, id=729, 1284.8pt x 722.7pt>
 File: img/image2_left_1280x720.jpg Graphic file (type jpg)
 <use img/image2_left_1280x720.jpg>
 Package pdftex.def Info: img/image2_left_1280x720.jpg  used on input line 56.
 (pdftex.def)             Requested size: 128.10419pt x 72.05368pt.
-<img/image3_left_1280x720.jpg, id=700, 1284.8pt x 722.7pt>
+<img/image3_left_1280x720.jpg, id=730, 1284.8pt x 722.7pt>
 File: img/image3_left_1280x720.jpg Graphic file (type jpg)
 <use img/image3_left_1280x720.jpg>
 Package pdftex.def Info: img/image3_left_1280x720.jpg  used on input line 56.
 (pdftex.def)             Requested size: 128.10419pt x 72.05368pt.
-<img/image4_left_1280x720.jpg, id=701, 1284.8pt x 722.7pt>
+<img/image4_left_1280x720.jpg, id=731, 1284.8pt x 722.7pt>
 File: img/image4_left_1280x720.jpg Graphic file (type jpg)
 <use img/image4_left_1280x720.jpg>
 Package pdftex.def Info: img/image4_left_1280x720.jpg  used on input line 56.
 (pdftex.def)             Requested size: 128.10419pt x 72.05368pt.
 
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 [6
 
  <./img/image1_left_1280x720.jpg> <./img/image2_left_1280x720.jpg> <./img/image3_left_1280x720.jpg> <./img/image4_left_1280x720.jpg>]
-Overfull \hbox (113.77008pt too wide) detected at line 59
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 59
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 (./main.toc) [7
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 61
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 61
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 (./main.toc)
-Overfull \vbox (155.64995pt too high) detected at line 61
+Overfull \vbox (128.65361pt too high) detected at line 61
  []
 
 [8
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 64
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 64
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 [9
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 66
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 66
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 (./main.toc)
-Overfull \vbox (155.64995pt too high) detected at line 66
+Overfull \vbox (128.65361pt too high) detected at line 66
  []
 
 [10
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 69
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 69
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 [11
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 71
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 71
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 (./main.toc)
-Overfull \vbox (155.64995pt too high) detected at line 71
+Overfull \vbox (128.65361pt too high) detected at line 71
  []
 
 [12
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 74
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 74
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 [13
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 76
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 76
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 (./main.toc)
-Overfull \vbox (155.64995pt too high) detected at line 76
+Overfull \vbox (128.65361pt too high) detected at line 76
  []
 
 [14
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 79
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 79
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 [15
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 81
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 81
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 (./main.toc)
-Overfull \vbox (155.64995pt too high) detected at line 81
+Overfull \vbox (128.65361pt too high) detected at line 81
  []
 
 [16
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 84
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 84
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 [17
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 86
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 86
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 (./main.toc)
-Overfull \vbox (155.64995pt too high) detected at line 86
+Overfull \vbox (128.65361pt too high) detected at line 86
  []
 
 [18
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 89
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 89
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 [19
 
 ]) (./results_analysis.tex
-Overfull \hbox (113.77008pt too wide) detected at line 1
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 95
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
-(./main.toc) [20
+LaTeX Font Info:    Trying to load font information for T5+cmtt on input line 95.
+(c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/vntex/t5cmtt.fd
+File: t5cmtt.fd 1999/05/25 v2.5h Standard LaTeX font definitions
+)
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
+ []
+
+[20
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 4
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 117
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 [21
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 7
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 119
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
-
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
- []
-
-[22
+(./main.toc) [22
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 9
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 130
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
-(./main.toc) [23
+
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
+ []
+
+[23
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 12
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 150
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 [24
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 15
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 170
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 [25
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 18
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 172
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 (./main.toc) [26
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 21
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 184
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 [27
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 24
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 200
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 [28
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 27
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 222
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
-(./main.toc) [29
+
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
+ []
+
+[29
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 30
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 224
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
-
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
- []
-
-[30
+(./main.toc) [30
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 33
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 236
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 [31
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 36
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 253
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
-(./main.toc) [32
+
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
+ []
+
+[32
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 39
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 273
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 [33
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 42
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 275
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
-
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
- []
-
-[34
+(./main.toc) [34
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 45
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 287
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
-(./main.toc) [35
+
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
+ []
+
+[35
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 48
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 312
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 [36
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 51
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 333
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 [37
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 54
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 335
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 (./main.toc) [38
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 57
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 346
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 [39
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 60
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 361
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 [40
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 63
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 382
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
-(./main.toc) [41
+
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
+ []
+
+[41
 
 ]
-Overfull \hbox (113.77008pt too wide) detected at line 66
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) detected at line 384
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
+ []
+
+(./main.toc) [42
+
+]
+Overfull \hbox (74.85075pt too wide) detected at line 396
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
-[42
+[43
 
-]) (./optimizations_lessons.tex
-Overfull \hbox (113.77008pt too wide) detected at line 1
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+]
+Overfull \hbox (74.85075pt too wide) detected at line 414
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
-(./main.toc) [43
 
-])
-Overfull \hbox (113.77008pt too wide) detected at line 128
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
- []
-
-LaTeX Font Info:    Trying to load font information for T5+cmtt on input line 128.
-(c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/vntex/t5cmtt.fd
-File: t5cmtt.fd 1999/05/25 v2.5h Standard LaTeX font definitions
-)
-Overfull \hbox (113.77008pt too wide) has occurred while \output is active
-  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
  []
 
 [44
+
+]
+Overfull \hbox (74.85075pt too wide) detected at line 435
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
+ []
+
+[45
+
+]
+Overfull \hbox (74.85075pt too wide) detected at line 437
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
+ []
+
+(./main.toc) [46
+
+]
+Overfull \hbox (74.85075pt too wide) detected at line 476
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
+ []
+
+[47
+
+]) (./optimizations_lessons.tex
+Overfull \hbox (74.85075pt too wide) detected at line 1
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
+ []
+
+(./main.toc) [48
+
+])
+Overfull \hbox (74.85075pt too wide) detected at line 128
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (74.85075pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][][][] [][][] [][][]  
+ []
+
+[49
 
 ]
 \tf@nav=\write6
@@ -1581,21 +1646,21 @@ LaTeX2e <2026-11-01>
 L3 programming layer <2026-11-26>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: AE3C68FF4750B0A61E0A5E300B440409;3171.
+(rerunfilecheck)             Checksum: 884E932A4C2311EA9E85AD97CF3AAE99;2971.
  ) 
 Here is how much of TeX's memory you used:
- 32068 strings out of 468879
- 662606 string characters out of 5450141
- 1080298 words of memory out of 5000000
- 60584 multiletter control sequences out of 15000+600000
- 652155 words of font info for 88 fonts, out of 8000000 for 9000
+ 32265 strings out of 468879
+ 668470 string characters out of 5450141
+ 1097390 words of memory out of 5000000
+ 60773 multiletter control sequences out of 15000+600000
+ 654346 words of font info for 91 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  101i,20n,107p,444b,787s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfss0600.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfss0700.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnss10.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnss12.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnss8.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnss9.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnssbx10.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnssi8.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vntt8.pfb>
-Output written on main.pdf (44 pages, 2523222 bytes).
+<c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfss0600.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfss0700.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnss10.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnss12.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnss8.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnss9.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnssbx10.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnssi10.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnssi8.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnssi9.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vntt10.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vntt8.pfb>
+Output written on main.pdf (49 pages, 2655216 bytes).
 PDF statistics:
- 4545 PDF objects out of 5155 (max. 8388607)
- 1987 compressed objects within 20 object streams
- 109 named destinations out of 1000 (max. 500000)
- 398 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 5639 PDF objects out of 6186 (max. 8388607)
+ 2508 compressed objects within 26 object streams
+ 118 named destinations out of 1000 (max. 500000)
+ 834 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -60,32 +60,28 @@
 % --- Theme và Màu sắc ---
 \usetheme{Frankfurt}
 \usecolortheme{crane}
-% Tùy chỉnh footer cho gọn
-\setbeamertemplate{navigation symbols}{} 
+\setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{footline}[frame number]
 \renewcommand{\thefootnote}{\fnsymbol{footnote}}
 
-\AtBeginSection[]
-{
-  \begin{frame}[plain, noframenumbering]
-  \frametitle{Contents}
-  \tableofcontents[currentsection]
-  \end{frame}
+% Hiện tên mục đang chiếu để thanh đầu trang vừa với khổ 16:9.
+\setbeamertemplate{headline}{%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=2.5ex,dp=1.1ex,leftskip=1em]{section in head/foot}
+        \usebeamerfont{section in head/foot}\insertsectionhead
+    \end{beamercolorbox}%
 }
 
-\AtBeginSubsection[]
-{
-  \begin{frame}[plain, noframenumbering]
-    \frametitle{Contents}
-    \tableofcontents[currentsection,currentsubsection,subsectionstyle=show/shaded/hide]
-  \end{frame}
+\newcommand{\benchmarkfigure}[2][0.60\textheight]{%
+    {\centering\includegraphics[width=\linewidth,height=#1,keepaspectratio]{img/#2}\par}%
 }
 
 % --- Thông tin bài báo cáo ---
 \title{\textbf{PARALLEL PROGRAMMING}}
 \subtitle{FINAL PROJECT}
 \author{
-    Nguyễn Ngọc Cảnh\footnote{23127161}, Lê Minh Đức\footnote{23127351}, Thái Minh Khoa\footnote{23127394} \\
+    Nguyễn Ngọc Cảnh\texorpdfstring{\footnote{23127161}}{},
+    Lê Minh Đức\texorpdfstring{\footnote{23127351}}{},
+    Thái Minh Khoa\texorpdfstring{\footnote{23127394}}{}
 }
 \institute{Faculty of Information Technology\\University of Science - VNUHCM}
 \date{\today}
@@ -97,7 +93,15 @@
 \end{frame}
 
 \begin{frame}[plain, noframenumbering]{Contents}
-  \tableofcontents
+    \small
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            \tableofcontents[hideallsubsections,sections={1-6}]
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \tableofcontents[hideallsubsections,sections={7-12}]
+        \end{column}
+    \end{columns}
 \end{frame}
 
 % Content
@@ -106,25 +110,24 @@
 \input{optimizations_lessons.tex}
 
 
-\setbeamertemplate{bibliography item}{\insertbiblabel}
-\begin{frame}[allowframebreaks]{References}
-\scriptsize
-\begin{thebibliography}{9}
-
-\bibitem{paper1}
-H. Björklund, J. Björklund, and N. Zechner,
-\newblock \emph{Compression of Finite-State Automata through Failure Transitions},
-\newblock Theoretical Computer Science, vol. 557, pp. 87--100, 2014.
-\newblock DOI: \url{https://doi.org/10.1016/j.tcs.2014.09.007}
-
-\bibitem{paper2}
-D. G. Kourie, B. W. Watson, L. G. W. A. Cleophas, and F. Venter,
-\newblock \emph{Failure Deterministic Finite Automata},
-\newblock Proceedings of the Prague Stringology Conference (PSC), pp. 28--41, 2012.
-\newblock Available at: \url{https://www.researchgate.net/publication/267708016_Failure_Deterministic_Finite_Automata}
-
-
-\end{thebibliography}
+\begin{frame}{References}
+    \small
+    \begin{itemize}
+        \item \textbf{Kết quả và hình minh họa.} Báo cáo đồ án, phiên benchmark
+              Colab Tesla T4 ngày 15/12/2026 và trace Nsight Systems.
+        \item M.~A. Fischler và R.~C. Bolles.
+              \emph{Random Sample Consensus}, 1981.
+        \item D.~G. Lowe. \emph{Distinctive Image Features from
+              Scale-Invariant Keypoints}, 2004.
+        \item M. Calonder và cộng sự.
+              \emph{BRIEF: Binary Robust Independent Elementary Features}, 2010.
+        \item R. Hartley và A. Zisserman.
+              \emph{Multiple View Geometry in Computer Vision}, 2004.
+        \item Z. Chen. \href{https://github.com/zq-chen/ParaPano}{\emph{ParaPano}}.
+    \end{itemize}
 \end{frame}
+
+\appendix
+\input{results_appendix.tex}
 
 \end{document}

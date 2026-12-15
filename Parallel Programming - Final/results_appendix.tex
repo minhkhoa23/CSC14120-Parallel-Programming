@@ -1,0 +1,63 @@
+\section{Appendix}
+
+\begin{frame}{V0 -- Panorama Gallery}
+    \benchmarkfigure[0.72\textheight]{v0_panoramas.png}
+
+    \medskip
+    \small Ảnh ghép của bốn cặp ở 1080p, dùng làm mốc kiểm chứng cho CUDA.
+\end{frame}
+
+\begin{frame}{V1--V4 -- GPU Idle Time}
+    \benchmarkfigure[0.66\textheight]{idle_busy_gap_v1_to_v4.png}
+
+    \medskip
+    \small Trace của cặp 1 ở 4K cho thấy khoảng GPU rảnh trước
+    \texttt{blend\_pixels} kéo dài khoảng 21--22 ms ở cả bốn phiên bản.
+\end{frame}
+
+\begin{frame}{Speedup vs.\ Previous Version}
+    \benchmarkfigure{final_speedup_so_voi_ban_lien_truoc__lan.png}
+
+    \medskip
+    \small Speedup của mỗi phiên bản lấy thời gian E2E trung bình
+    của bản liền trước chia cho thời gian của bản đang xét.
+\end{frame}
+
+\begin{frame}{End-to-End Measurements}
+    \small
+    Đo trong cùng phiên Colab, với Tesla T4 cho V1--V6.
+    Mỗi ô lấy trung bình 4 cặp ảnh, mỗi cặp có 5 lượt đo sau
+    1 lượt warm-up. Thời gian đọc và ghi ảnh nằm ngoài phép đo.
+
+    \medskip
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.53\textwidth}
+            \centering
+            \footnotesize
+            \setlength{\tabcolsep}{3pt}
+            \begin{tabular}{@{}lrrr@{}}
+                \toprule
+                \textbf{E2E (ms)} & \textbf{720p} & \textbf{1080p} & \textbf{4K} \\
+                \midrule
+                V0 & 1\,395,951 & 3\,524,996 & 8\,829,619 \\
+                V1 & 43,864 & 58,927 & 138,884 \\
+                V2 & 41,180 & 56,439 & 141,310 \\
+                V3 & 42,066 & 56,280 & 142,277 \\
+                V4 & 42,369 & 54,707 & 134,590 \\
+                V5 & 37,733 & 46,664 & \textbf{98,099} \\
+                V6 & \textbf{35,394} & \textbf{43,923} & 99,173 \\
+                \bottomrule
+            \end{tabular}
+        \end{column}
+        \begin{column}{0.44\textwidth}
+            \textbf{Nhanh nhất theo E2E trung bình}\par
+            V6 ở 720p và 1080p, nhanh hơn V0 $39{,}44\times$
+            và $80{,}25\times$. V5 dẫn đầu ở 4K với $90{,}01\times$.
+
+            \medskip
+            \textbf{Kiểm chứng đầu ra}\par
+            Mỗi phiên bản CUDA cho PNG trùng từng byte với V0
+            ở cả 12 tổ hợp cặp ảnh và độ phân giải.
+        \end{column}
+    \end{columns}
+\end{frame}

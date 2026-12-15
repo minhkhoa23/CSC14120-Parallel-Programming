@@ -1,66 +1,398 @@
+% \section[V0 -- CPU Baseline]{V0 -- Sequential CPU Baseline}
+% \begin{frame}{V0 -- Sequential CPU Baseline}
+%     abcxyz
+% \end{frame}
+% \begin{frame}{V0 -- Results}
+%     abcxyz
+% \end{frame}
+
+% \section[V1 -- Basic CUDA]{V1 -- Basic CUDA Pipeline}
+% \begin{frame}{V1 -- Bottleneck \& Idea}
+%     abcxyz
+% \end{frame}
+% \begin{frame}{V1 -- Basic CUDA Pipeline}
+%     abcxyz
+% \end{frame}
+% \begin{frame}{V1 -- Results}
+%     abcxyz
+% \end{frame}
+
+
+% \section[V2 -- RANSAC Selection]{V2 -- Warp-Shuffle RANSAC Selection}
+% \begin{frame}{V2 -- Bottleneck \& Idea}
+%     abcxyz
+% \end{frame}
+% \begin{frame}{V2 -- Warp-Shuffle RANSAC Selection}
+%     abcxyz
+% \end{frame}
+% \begin{frame}{V2 -- Results}
+%     abcxyz
+% \end{frame}
+
+
+% \section[V3 -- Gaussian Tiling]{V3 -- Gaussian Tiling with Shared and Constant Memory}
+% \begin{frame}{V3 -- Bottleneck \& Idea}
+%     abcxyz
+% \end{frame}
+% \begin{frame}{V3 -- Gaussian Tiling with Shared and Constant Memory}
+%     abcxyz
+% \end{frame}
+% \begin{frame}{V3 -- Results}
+%     abcxyz
+% \end{frame}
+
+
+% \section[V4 -- Dual Streams]{V4 -- Dual-Stream Upload and Preprocessing}
+% \begin{frame}{V4 -- Bottleneck \& Idea}
+%     abcxyz
+% \end{frame}
+% \begin{frame}{V4 -- Dual-Stream Upload and Preprocessing}
+%     abcxyz
+% \end{frame}
+% \begin{frame}{V4 -- Results}
+%     abcxyz
+% \end{frame}
+
+
+% \section[V5 -- Buffer Reuse]{V5 -- Panorama Buffer and Detection Workspace Reuse}
+% \begin{frame}{V5 -- Bottleneck \& Idea}
+%     abcxyz
+% \end{frame}
+% \begin{frame}{V5 -- Panorama Buffer and Detection Workspace Reuse}
+%     abcxyz
+% \end{frame}
+% \begin{frame}{V5 -- Results}
+%     abcxyz
+% \end{frame}
+
+
+% \section[V6 -- Inlier Compaction]{V6 -- Parallel Inlier Scoring and Prefix-Sum Compaction}
+% \begin{frame}{V6 -- Bottleneck \& Idea}
+%     abcxyz
+% \end{frame}
+% \begin{frame}{V6 -- Parallel Inlier Scoring and Prefix-Sum Compaction}
+%     abcxyz
+% \end{frame}
+% \begin{frame}{V6 -- Results}
+%     abcxyz
+% \end{frame}
+
+
+% \section[Performance Results]{Performance Results}
+% \begin{frame}{Performance Results}
+%     abcxyz
+% \end{frame}
+
 \section[V0 -- CPU Baseline]{V0 -- Sequential CPU Baseline}
+
 \begin{frame}{V0 -- Sequential CPU Baseline}
-    abcxyz
+    \begin{itemize}
+        \item Chạy tuần tự sáu bước trên CPU. Ba bước đầu xử lý từng ảnh
+              để tạo keypoint và descriptor BRIEF.
+        \item Ghép đặc trưng bằng Hamming, ước lượng $H_{B\to A}$ bằng
+              RANSAC rồi dựng panorama bằng warp ngược và feather blending.
+        \item Đo thời gian từng bước bằng \texttt{std::chrono}. Dùng
+              thời gian end-to-end (E2E) và ảnh ghép làm mốc cho V1--V6.
+    \end{itemize}
 \end{frame}
+
 \begin{frame}{V0 -- Results}
-    abcxyz
+    \benchmarkfigure{v0_stage_times_all_resolutions.png}
+    \begin{itemize}
+        \item \textbf{720p và 4K.} Preprocessing là bước lâu nhất.
+              Ở 4K, bước này chiếm $50{,}7\%$ E2E.
+        \item \textbf{1080p.} Matching mất $1\,527{,}018$ ms, tương đương $43{,}3\%$ E2E.
+    \end{itemize}
 \end{frame}
 
 \section[V1 -- Basic CUDA]{V1 -- Basic CUDA Pipeline}
-\begin{frame}{V1 -- Basic CUDA Pipeline}
-    abcxyz
-\end{frame}
-\begin{frame}{V1 -- Results}
-    abcxyz
+
+\begin{frame}{V1 -- Bottleneck \& Idea}
+    \benchmarkfigure[0.53\textheight]{v1_bottleneck_v0_stage_share.png}
+    \begin{itemize}
+        \item Bốn bước tốn nhiều thời gian nhất chiếm hơn $90\%$ E2E của V0.
+        \item Đưa phần tính toán chính lên CUDA theo pixel, keypoint,
+              descriptor của $A$ hoặc giả thuyết RANSAC.
+    \end{itemize}
 \end{frame}
 
+\begin{frame}{V1 -- Basic CUDA Pipeline}
+    \small
+    \begin{tabular}{@{}ll@{}}
+        \toprule
+        \textbf{Bước} & \textbf{Công việc của một thread} \\
+        \midrule
+        Preprocessing & Một pixel trong một lượt lọc \\
+        Keypoint Detection & Một vị trí pixel tại một mức DoG \\
+        Description & Một keypoint, tạo descriptor BRIEF \\
+        Matching & Một descriptor của $A$, so với toàn bộ $B$ \\
+        Homography & Một giả thuyết trong kernel chấm RANSAC \\
+        Warping and Blending & Một pixel panorama \\
+        \bottomrule
+    \end{tabular}
+
+    \medskip
+    Các kernel chính dùng 128 thread mỗi block. CPU vẫn sắp xếp Top-K
+    và sinh mẫu RANSAC.
+\end{frame}
+
+\begin{frame}{V1 -- Results}
+    \benchmarkfigure{v1_results.png}
+    \begin{itemize}
+        \item E2E nhanh hơn V0 $59{,}82\times$ ở 1080p và $63{,}58\times$ ở 4K.
+        \item Homography trở thành bước lâu nhất ở cả ba độ phân giải.
+    \end{itemize}
+\end{frame}
 
 \section[V2 -- RANSAC Selection]{V2 -- Warp-Shuffle RANSAC Selection}
-\begin{frame}{V2 -- Warp-Shuffle RANSAC Selection}
-    abcxyz
-\end{frame}
-\begin{frame}{V2 -- Results}
-    abcxyz
+
+\begin{frame}{V2 -- Bottleneck \& Idea}
+    \benchmarkfigure{v2_bottleneck_v1.png}
+    \begin{itemize}
+        \item Sau bước chấm RANSAC, một thread duyệt $10\,000$ kết quả,
+              thu inlier và ước lượng lại mô hình.
+        \item V2 chọn một ứng viên trong mỗi block để bước chọn cuối
+              duyệt ít mô hình hơn.
+    \end{itemize}
 \end{frame}
 
+\begin{frame}{V2 -- Warp-Shuffle RANSAC Selection}
+    \begin{enumerate}
+        \item Mỗi thread ước lượng và chấm điểm một giả thuyết.
+        \item Dùng \texttt{\_\_shfl\_down\_sync} để chọn ứng viên trong từng
+              warp. Gộp ứng viên qua shared memory để lấy một mô hình
+              thắng cho mỗi block 128 thread.
+        \item Duyệt các mô hình thắng để chọn mô hình cuối và tinh chỉnh.
+    \end{enumerate}
+
+    \[
+        10\,000\ \text{giả thuyết}
+        \;\longrightarrow\; 79\ \text{mô hình thắng theo block}
+        \;\longrightarrow\; 1\ \text{mô hình}
+    \]
+\end{frame}
+
+\begin{frame}{V2 -- Results}
+    \benchmarkfigure{v2_results.png}
+    \begin{itemize}
+        \item Homography giảm ở cả ba độ phân giải. E2E trung bình 4K tăng nhẹ.
+        \item Trên trace của cặp 1 ở 4K, kernel chọn và tinh chỉnh giảm
+              $8{,}852 \to 7{,}440$ ms. Kernel chấm giả thuyết tăng khoảng $1$ ms.
+    \end{itemize}
+\end{frame}
 
 \section[V3 -- Gaussian Tiling]{V3 -- Gaussian Tiling with Shared and Constant Memory}
-\begin{frame}{V3 -- Gaussian Tiling with Shared and Constant Memory}
-    abcxyz
-\end{frame}
-\begin{frame}{V3 -- Results}
-    abcxyz
+
+\begin{frame}{V3 -- Bottleneck \& Idea}
+    \benchmarkfigure{v3_bottleneck_v2.png}
+    \begin{itemize}
+        \item Các cửa sổ lọc Gaussian liền kề đọc nhiều pixel giống nhau.
+        \item Chia ảnh thành tile để dùng lại pixel trong shared memory.
+              Các block đọc trọng số từ constant memory.
+    \end{itemize}
 \end{frame}
 
+\begin{frame}{V3 -- Gaussian Tiling}
+    \begin{itemize}
+        \item Mỗi block xử lý một tile $32 \times 8$ pixel. Thread
+              cùng nạp tile và vùng lân cận (halo) vào shared memory
+              rồi đồng bộ trước khi lọc.
+        \item Halo nằm ở hai mép trái và phải khi lọc ngang,
+              ở hai mép trên và dưới khi lọc dọc.
+        \item Bảng trọng số được tải vào constant memory một lần
+              trong bước tiền xử lý và dùng chung cho hai ảnh.
+    \end{itemize}
+
+    \begin{exampleblock}{Ví dụ lượt lọc dọc ở mức $\sigma=4$}
+        Nạp $8+2\times12=32$ hàng để tính 8 hàng đầu ra.
+        Số hàng halo chiếm $75\%$ lượng hàng được nạp.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{V3 -- Results}
+    \benchmarkfigure{v3_results.png}
+    \begin{itemize}
+        \item Preprocessing tăng ở cả ba độ phân giải.
+        \item Chi phí nạp halo, đồng bộ block và hiệu quả cache của V2
+              là các giả thuyết giải thích kết quả.
+    \end{itemize}
+\end{frame}
 
 \section[V4 -- Dual Streams]{V4 -- Dual-Stream Upload and Preprocessing}
-\begin{frame}{V4 -- Dual-Stream Upload and Preprocessing}
-    abcxyz
-\end{frame}
-\begin{frame}{V4 -- Results}
-    abcxyz
+
+\begin{frame}{V4 -- Bottleneck \& Idea}
+    \benchmarkfigure{v3_timeline.png}
+    \begin{itemize}
+        \item Trên trace V3, truyền ảnh từ host sang GPU (H2D)
+              và các kernel tiền xử lý chạy nối tiếp.
+        \item Dùng hai CUDA stream và bộ đệm pinned để chép ảnh $B$
+              trong lúc GPU tiền xử lý ảnh $A$.
+    \end{itemize}
 \end{frame}
 
+\begin{frame}{V4 -- Dual-Stream Upload and Preprocessing}
+    \centering
+    \begin{tikzpicture}[font=\footnotesize]
+        \node[left] at (-0.1,0.35) {Stream $A$};
+        \node[left] at (-0.1,-0.70) {Stream $B$};
+        \draw[fill=myblue!20] (0,0) rectangle (2,0.7);
+        \node at (1,0.35) {H2D $A$};
+        \draw[fill=mygreen!20] (2,0) rectangle (6.4,0.7);
+        \node at (4.2,0.35) {Preprocessing $A$};
+        \draw[fill=myblue!20] (2,-1.05) rectangle (4,-0.35);
+        \node at (3,-0.7) {H2D $B$};
+        \draw[fill=mygreen!20] (4,-1.05) rectangle (8.4,-0.35);
+        \node at (6.2,-0.7) {Preprocessing $B$};
+        \draw[->] (0,-1.4) -- (8.6,-1.4) node[right] {Thời gian};
+    \end{tikzpicture}
+
+    \medskip
+    \begin{itemize}
+        \item \texttt{cudaMemcpyAsync} tải ảnh từ bộ đệm pinned.
+        \item \texttt{cudaStreamWaitEvent} cho stream $B$ chờ sự kiện
+              báo ảnh $A$ đã tải xong. Mỗi stream tiền xử lý ảnh
+              ngay sau khi ảnh của mình đến GPU.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{V4 -- Results}
+    \benchmarkfigure{v4_results.png}
+    \begin{itemize}
+        \item Trace của cặp 1 ở 4K ghi nhận $2{,}021$ ms chồng lấp
+              giữa H2D ảnh và tiền xử lý.
+        \item E2E giảm ở 1080p và 4K. Mỗi lượt vẫn có một lần chép
+              từ bộ nhớ host thường sang bộ đệm pinned.
+    \end{itemize}
+\end{frame}
 
 \section[V5 -- Buffer Reuse]{V5 -- Panorama Buffer and Detection Workspace Reuse}
-\begin{frame}{V5 -- Panorama Buffer and Detection Workspace Reuse}
-    abcxyz
-\end{frame}
-\begin{frame}{V5 -- Results}
-    abcxyz
+
+\begin{frame}{V5 -- Bottleneck \& Idea}
+    \benchmarkfigure{v4_timeline.png}
+    \begin{itemize}
+        \item Trace của cặp 1 ở 4K cho thấy GPU rảnh $21{,}338$ ms
+              ngay trước \texttt{blend\_pixels}.
+        \item V5 giữ bộ đệm panorama và vùng làm việc của Detection
+              qua các lượt chạy để giảm thời gian chuẩn bị.
+    \end{itemize}
 \end{frame}
 
+\begin{frame}{V5 -- Buffer Reuse}
+    \begin{itemize}
+        \item \textbf{Panorama trên host.} Dùng lại vùng chứa RGB
+              khi tải ảnh ghép về từ GPU.
+        \item \textbf{Panorama trên device.} Dùng bộ đệm đầu ra
+              trong \texttt{Workspace}.
+        \item \textbf{Detection.} Tái sử dụng vùng nhớ cho DoG,
+              danh sách ứng viên và bộ đếm.
+    \end{itemize}
+
+    \medskip
+    Bộ đệm device chỉ cấp phát lại khi dung lượng hiện có
+    nhỏ hơn nhu cầu của lượt chạy.
+\end{frame}
+
+\begin{frame}{V5 -- Results}
+    \benchmarkfigure{v5_results.png}
+    \begin{itemize}
+        \item E2E ở 4K nhanh hơn V4 $1{,}37\times$.
+        \item Các phép đo được lấy sau warm-up. Lượt đầu vẫn phải cấp phát bộ đệm.
+    \end{itemize}
+\end{frame}
 
 \section[V6 -- Inlier Compaction]{V6 -- Parallel Inlier Scoring and Prefix-Sum Compaction}
-\begin{frame}{V6 -- Parallel Inlier Scoring and Prefix-Sum Compaction}
-    abcxyz
-\end{frame}
-\begin{frame}{V6 -- Results}
-    abcxyz
+
+\begin{frame}{V6 -- Bottleneck \& Idea}
+    \benchmarkfigure{v5_ransac_steps_and_kernels.png}
+    \begin{itemize}
+        \item Ở V5, một thread thu inlier, giải lại DLT và chấm mô hình sau tinh chỉnh.
+        \item V6 song song hóa việc chấm từng match và gom inlier bằng prefix sum.
+    \end{itemize}
 \end{frame}
 
+\begin{frame}{V6 -- Prefix-Sum Inlier Compaction}
+    \begin{enumerate}
+        \item \texttt{mark\_inliers} gán mỗi match một cờ $0$ hoặc $1$.
+        \item CUB \texttt{DeviceScan::ExclusiveSum} đếm số cờ $1$
+              đứng trước mỗi match để xác định vị trí ghi.
+        \item \texttt{compact\_inliers} ghi các match hợp lệ theo thứ tự.
+              Sau khi tinh chỉnh bằng DLT, lặp lại bước chấm và gom.
+    \end{enumerate}
+
+    \[
+        \underbrace{[1,0,1,1]}_{\text{Cờ inlier}}
+        \;\longrightarrow\;
+        \underbrace{[0,1,1,2]}_{\text{Vị trí ghi}}
+        \;\longrightarrow\;
+        \underbrace{[0,2,3]}_{\text{Chỉ số match được giữ}}
+    \]
+\end{frame}
+
+\begin{frame}{V6 -- Results}
+    \benchmarkfigure{v6_results.png}
+    \begin{itemize}
+        \item Trên trace 4K, hậu xử lý RANSAC giảm $7{,}428 \to 3{,}454$ ms.
+              Riêng bước tinh chỉnh DLT còn mất $3{,}416$ ms.
+        \item Ở 4K, V5 có E2E trung bình thấp hơn. V6 có lượt chạy nhanh nhất,
+              đạt $90{,}549$ ms.
+    \end{itemize}
+\end{frame}
 
 \section[Performance Results]{Performance Results}
+
 \begin{frame}{Performance Results}
-    abcxyz
+    \small
+    Colab Tesla T4 cho V1--V6. Mỗi điểm theo độ phân giải lấy trung bình
+    4 cặp ảnh, với 5 lượt đo sau 1 lượt warm-up mỗi cặp.
+    Thời gian đọc và ghi ảnh nằm ngoài E2E.
+
+    \medskip
+    \benchmarkfigure{final_e2e_trung_binh__ms.png}
+    \medskip
+    V6 có E2E trung bình thấp nhất ở 720p và 1080p.
+    Ở 4K, V5 đạt $98{,}099$ ms, còn V6 đạt $99{,}173$ ms.
+\end{frame}
+
+\begin{frame}{Speedup vs.\ CPU Baseline}
+    \benchmarkfigure{final_speedup_so_voi_v0__lan.png}
+    \begin{itemize}
+        \item \textbf{V6} đạt $39{,}44\times$ ở 720p và $80{,}25\times$ ở 1080p.
+        \item \textbf{V5} dẫn đầu ở 4K với $90{,}01\times$ so với V0.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{V6 -- Time Breakdown}
+    \benchmarkfigure{final_breakdown_V6.png}
+    \begin{itemize}
+        \item Homography chiếm hơn một nửa E2E ở 720p và 1080p.
+        \item Ở 4K, Warping and Blending mất $25{,}62$ ms, gần bằng
+              Homography ($24{,}46$ ms).
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{V6 -- Panorama Gallery}
+    \benchmarkfigure[0.70\textheight]{gallery_panoramas.png}
+
+    \medskip
+    \small
+    Mỗi phiên bản CUDA tạo PNG trùng từng byte với V0 ở cả
+    12 tổ hợp cặp ảnh và độ phân giải.
+\end{frame}
+
+\begin{frame}{Failure Case -- Parallax}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{0.54\textwidth}
+            \benchmarkfigure[0.74\textheight]{gallery_failure_pair3.png}
+        \end{column}
+        \begin{column}{0.42\textwidth}
+            \textbf{Cặp 3 ở 1080p}\par
+            Thân cây và thùng rác ở gần có viền kép. Các chi tiết
+            ở hậu cảnh khớp tốt hơn.
+
+            \medskip
+            \textbf{Giới hạn của homography toàn cục}\par
+            Khi máy ảnh dịch chuyển, vật gần và vật xa lệch khác nhau.
+            Feather blending hòa màu ở hai vị trí lệch, tạo bóng kép.
+        \end{column}
+    \end{columns}
 \end{frame}

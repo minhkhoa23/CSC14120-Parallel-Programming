@@ -60,30 +60,66 @@
 
 \subsection{Preprocessing}
 \begin{frame}{Preprocessing}
-    abcxyz
+    \begin{itemize}
+        \item Chuyển từng ảnh RGB sang ảnh xám để phát hiện và mô tả đặc trưng.
+        \item Tạo 5 mức Gaussian từ cùng ảnh xám, với
+              $\sigma \in \{1,\sqrt{2},2,2\sqrt{2},4\}$.
+        \item Tách phép lọc thành một lượt ngang và một lượt dọc.
+              Với kernel rộng $k$, mỗi pixel cần $2k$ số hạng qua hai lượt.
+    \end{itemize}
 \end{frame}
 
 \subsection{Keypoint Detection}
 \begin{frame}{Keypoint Detection}
-    abcxyz
+    \begin{itemize}
+        \item Trừ hai mức Gaussian liên tiếp để tạo 4 mức DoG.
+        \item Tìm cực trị ở hai mức DoG giữa bằng cách so sánh
+              với 26 láng giềng theo vị trí và mức làm trơn.
+        \item Bỏ điểm có $|\mathrm{DoG}|<0{,}03$ và dùng Hessian
+              để lọc đáp ứng mạnh dọc theo cạnh.
+        \item Giữ tối đa $4\,000$ điểm có $|\mathrm{DoG}|$ lớn nhất trên mỗi ảnh.
+    \end{itemize}
 \end{frame}
 
 \subsection{Description}
 \begin{frame}{Description}
-    abcxyz
+    \begin{itemize}
+        \item Mô tả mỗi keypoint bằng descriptor BRIEF trên ảnh Gaussian mức đầu tiên.
+        \item So sánh cường độ của 256 cặp vị trí cố định trong cửa sổ
+              $31\times31$ pixel quanh keypoint.
+        \item Mỗi phép so sánh tạo một bit. Hai ảnh dùng chung mẫu lấy vị trí.
+    \end{itemize}
 \end{frame}
 
 \subsection{Matching}
 \begin{frame}{Matching}
-    abcxyz
+    \begin{itemize}
+        \item Với mỗi descriptor của ảnh $A$, tìm hai ứng viên gần nhất trong ảnh $B$.
+        \item Khoảng cách Hamming được tính bằng XOR và đếm số bit khác nhau.
+        \item Gọi $d_1$ và $d_2$ là hai khoảng cách nhỏ nhất.
+              Lowe's ratio test giữ ứng viên đầu khi $d_2>0$ và $d_1<0{,}8\,d_2$.
+    \end{itemize}
 \end{frame}
 
 \subsection{Homography}
 \begin{frame}{Homography}
-    abcxyz
+    \begin{itemize}
+        \item Ước lượng $H_{B\to A}$ để chiếu ảnh $B$ về hệ tọa độ của ảnh $A$.
+        \item Chạy $10\,000$ vòng RANSAC. Mỗi vòng lấy 4 cặp ghép
+              để ước lượng một mô hình bằng DLT có chuẩn hóa tọa độ.
+        \item Một cặp là inlier nếu sai số chiếu lại tối đa 3 pixel.
+              Ưu tiên mô hình có nhiều inlier nhất, rồi xét tổng sai số khi hòa.
+        \item Dùng tập inlier của mô hình thắng để ước lượng lại homography.
+    \end{itemize}
 \end{frame}
 
 \subsection{Warping and Blending}
 \begin{frame}{Warping and Blending}
-    abcxyz
+    \begin{itemize}
+        \item Tạo khung panorama bao phủ ảnh $A$ và ảnh $B$ sau phép chiếu.
+        \item Với mỗi pixel đầu ra, dùng $H_{B\to A}^{-1}$ để tìm tọa độ nguồn
+              trong ảnh $B$ rồi lấy màu bằng nội suy song tuyến tính.
+        \item Trong vùng chồng lấp, feather blending tăng trọng số của mỗi ảnh
+              theo khoảng cách tới mép gần nhất của ảnh đó.
+    \end{itemize}
 \end{frame}

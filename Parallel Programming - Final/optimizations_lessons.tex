@@ -1,1 +1,14 @@
 \section{Lessons Learned}
+
+\begin{frame}{Lessons Learned}
+    \begin{itemize}
+        \item \textbf{Xem cả timeline và thời gian từng bước.}
+              Trace chỉ ra khoảng GPU rảnh mà V5 thu hẹp bằng cách dùng lại buffer.
+        \item \textbf{Đo tác động lên toàn pipeline.}
+              V6 giảm thời gian Homography ở cả ba độ phân giải. Ở 4K,
+              Homography chỉ chiếm khoảng một phần tư E2E.
+        \item \textbf{Kiểm tra ảnh ghép bằng mắt.}
+              Các phiên bản có thể tạo cùng một PNG, trong khi vật gần
+              vẫn xuất hiện viền kép do thị sai.
+    \end{itemize}
+\end{frame}
