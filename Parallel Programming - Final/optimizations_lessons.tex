@@ -1,6 +1,8 @@
 \section{Lessons Learned}
 
 \begin{frame}{Lessons Learned}
+
+    \textbf{Summary}
     \begin{itemize}
         \item \textbf{Xem cả timeline và thời gian từng bước.}
               Trace chỉ ra khoảng GPU rảnh mà V5 thu hẹp bằng cách dùng lại buffer.
@@ -11,4 +13,14 @@
               Các phiên bản có thể tạo cùng một PNG, trong khi vật gần
               vẫn xuất hiện viền kép do thị sai.
     \end{itemize}
+
+    \textbf{Limitations}: Chưa tận dụng hết các phương pháp phát hiện bottleneck (NVIDIA Compute, Roofline, v.v.)
+    
+    \textbf{Future work}: 
+    \begin{itemize}
+        \item Tìm hiểu thêm các phương pháp tìm botteleneck 
+        \item Tìm thêm các kỹ thuật liên quan đến memory, kernel launch, v.v.
+    \end{itemize}
+
+
 \end{frame}
