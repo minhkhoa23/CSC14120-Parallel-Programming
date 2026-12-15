@@ -1,0 +1,27 @@
+V5 Tesla T4, 5 timed runs after warm-up
+Stage 1 (Preprocess): 14.1664 ms
+Stage 2 (DoG detection): 4.62448 ms
+Stage 3 (BRIEF): 0.567386 ms
+Stage 4 (Hamming matching): 1.28274 ms
+Stage 5 (RANSAC / DLT): 35.0144 ms
+Stage 6 (Warp & blend): 23.5481 ms
+Total GPU kernel time: 79.2036 ms
+Total H2D + D2H transfer time: 14.8751 ms
+RGB H2D on both streams (sum): 4.94456 ms
+RGB H2D + preprocessing (elapsed): 14.9952 ms
+One-time stream and pinned buffer setup: 508.986 ms
+Host panorama preparation: 4.5e-05 ms
+V5 workspace growths during measurement: 0
+V5 cached device scratch: 376391392 bytes
+End-to-end excluding disk I/O: 105.047 ms (min 101.12 ms, stddev 6.23641 ms)
+Collecting data...
+Generating '/tmp/nsys-report-e0c6.qdstrm'
+
+[1/1] [0%                          ] image1_3840x2160_v5.nsys-rep
+[1/1] [0%                          ] image1_3840x2160_v5.nsys-rep
+[1/1] [5%                          ] image1_3840x2160_v5.nsys-rep
+[1/1] [===================82%      ] image1_3840x2160_v5.nsys-rep
+[1/1] [========================100%] image1_3840x2160_v5.nsys-rep
+[1/1] [========================100%] image1_3840x2160_v5.nsys-rep
+Generated:
+	/content/stitch_all_20261214_170547_457324/nsight/image1_3840x2160_v5.nsys-rep

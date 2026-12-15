@@ -1,0 +1,16 @@
+V6 Tesla T4, 5 timed runs after warm-up
+Stage 1 (Preprocess): 1.38979 ms
+Stage 2 (DoG detection): 0.516678 ms
+Stage 3 (BRIEF): 0.153453 ms
+Stage 4 (Hamming matching): 0.493843 ms
+Stage 5 (RANSAC / DLT): 22.724 ms
+Stage 6 (Warp & blend): 2.54422 ms
+Total GPU kernel time: 27.822 ms
+Total H2D + D2H transfer time: 1.91364 ms
+RGB H2D on both streams (sum): 0.486976 ms
+RGB H2D + preprocessing (elapsed): 1.43417 ms
+One-time stream and pinned buffer setup: 165.852 ms
+Host panorama preparation: 5.82e-05 ms
+V6 workspace growths during measurement: 0
+V6 cached device scratch: 42020539 bytes
+End-to-end excluding disk I/O: 32.7345 ms (min 32.6188 ms, stddev 0.12966 ms)

@@ -1,0 +1,77 @@
+{
+  "gpu": "Tesla T4",
+  "gpu_uuid": "GPU-beaf07ae-607f-e376-2bb5-ef9f20a0c31f",
+  "driver": "580.82.07",
+  "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:58:59_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0",
+  "compile_flags": [
+    "-std=c++17",
+    "-O3",
+    "-lineinfo",
+    "--fmad=false",
+    "-Xcompiler=-ffp-contract=off,-pthread",
+    "-arch=sm_75"
+  ],
+  "versions": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "warmup": 1,
+  "runs_per_case": 5,
+  "v6": "Parallel inlier scoring and stable prefix-sum compaction",
+  "timing": "Disk I/O excluded. Nsight collected in separate runs.",
+  "cases": [
+    {
+      "resolution": "1280x720",
+      "pair": 1
+    },
+    {
+      "resolution": "1280x720",
+      "pair": 2
+    },
+    {
+      "resolution": "1280x720",
+      "pair": 3
+    },
+    {
+      "resolution": "1280x720",
+      "pair": 4
+    },
+    {
+      "resolution": "1920x1080",
+      "pair": 1
+    },
+    {
+      "resolution": "1920x1080",
+      "pair": 2
+    },
+    {
+      "resolution": "1920x1080",
+      "pair": 3
+    },
+    {
+      "resolution": "1920x1080",
+      "pair": 4
+    },
+    {
+      "resolution": "3840x2160",
+      "pair": 1
+    },
+    {
+      "resolution": "3840x2160",
+      "pair": 2
+    },
+    {
+      "resolution": "3840x2160",
+      "pair": 3
+    },
+    {
+      "resolution": "3840x2160",
+      "pair": 4
+    }
+  ]
+}

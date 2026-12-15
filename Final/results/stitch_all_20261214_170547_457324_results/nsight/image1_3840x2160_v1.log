@@ -1,0 +1,25 @@
+V1 Tesla T4, 5 timed runs after warm-up
+Stage 1 (Preprocess): 10.7545 ms
+Stage 2 (DoG detection): 4.71661 ms
+Stage 3 (BRIEF): 0.845715 ms
+Stage 4 (Hamming matching): 1.46323 ms
+Stage 5 (RANSAC / DLT): 35.2451 ms
+Stage 6 (Warp & blend): 22.0931 ms
+Total GPU kernel time: 75.1182 ms
+Total H2D + D2H transfer time: 24.6409 ms
+End-to-end excluding disk I/O: 140.329 ms (min 137.307 ms, stddev 2.94938 ms)
+Collecting data...
+Generating '/tmp/nsys-report-cdc8.qdstrm'
+
+[1/1] [0%                          ] image1_3840x2160_v1.nsys-rep
+[1/1] [0%                          ] image1_3840x2160_v1.nsys-rep
+[1/1] [==================76%       ] image1_3840x2160_v1.nsys-rep
+[1/1] [==================77%       ] image1_3840x2160_v1.nsys-rep
+[1/1] [===================79%      ] image1_3840x2160_v1.nsys-rep
+[1/1] [===================80%      ] image1_3840x2160_v1.nsys-rep
+[1/1] [===================81%      ] image1_3840x2160_v1.nsys-rep
+[1/1] [===================82%      ] image1_3840x2160_v1.nsys-rep
+[1/1] [========================100%] image1_3840x2160_v1.nsys-rep
+[1/1] [========================100%] image1_3840x2160_v1.nsys-rep
+Generated:
+	/content/stitch_all_20261214_170547_457324/nsight/image1_3840x2160_v1.nsys-rep

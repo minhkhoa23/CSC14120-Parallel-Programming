@@ -1,0 +1,121 @@
+﻿Phiên bản,Nhóm,Tên,ms mỗi lượt
+V1,gap,DtoH → blend_pixels,21.4166
+V1,timeline,Độ dài một lượt,132.9763
+V1,timeline,GPU bận,96.8553
+V1,timeline,GPU rảnh,36.121
+V1,timeline,H2D ảnh chồng lấp với tiền xử lý,0.0
+V1,copy,HtoD,12.6242
+V1,kernel,rgb_to_gray,0.4895
+V1,kernel,gaussian_pass,10.1966
+V1,kernel,differences_of_gaussians,3.4798
+V1,kernel,reset_candidate_count,0.004
+V1,kernel,find_extrema,1.203
+V1,copy,DtoH,9.291
+V1,kernel,brief_descriptors,0.8288
+V1,kernel,match_descriptors,0.9402
+V1,kernel,compact_matches,0.5112
+V1,kernel,gather_pairs,0.0035
+V1,kernel,ransac_hypotheses,25.9499
+V1,kernel,select_and_refit,9.2804
+V1,kernel,blend_pixels,22.0531
+V2,gap,DtoH → blend_pixels,21.3254
+V2,timeline,Độ dài một lượt,136.8751
+V2,timeline,GPU bận,100.9454
+V2,timeline,GPU rảnh,35.9298
+V2,timeline,H2D ảnh chồng lấp với tiền xử lý,0.0
+V2,copy,HtoD,13.3328
+V2,kernel,rgb_to_gray,0.5133
+V2,kernel,gaussian_pass,11.8817
+V2,kernel,differences_of_gaussians,3.429
+V2,kernel,reset_candidate_count,0.0045
+V2,kernel,find_extrema,1.4715
+V2,copy,DtoH,9.1937
+V2,kernel,brief_descriptors,0.8073
+V2,kernel,match_descriptors,1.088
+V2,kernel,compact_matches,0.6117
+V2,kernel,gather_pairs,0.004
+V2,kernel,ransac_block_winners,27.3321
+V2,kernel,select_and_refit,8.1554
+V2,kernel,blend_pixels,23.1204
+V3,gap,DtoH → blend_pixels,22.2216
+V3,timeline,Độ dài một lượt,135.7983
+V3,timeline,GPU bận,99.1394
+V3,timeline,GPU rảnh,36.6589
+V3,timeline,H2D ảnh chồng lấp với tiền xử lý,0.0
+V3,copy,HtoD,12.0885
+V3,kernel,rgb_to_gray,0.5064
+V3,kernel,gaussian_pass_tiled,11.8361
+V3,kernel,differences_of_gaussians,3.5509
+V3,kernel,reset_candidate_count,0.004
+V3,kernel,find_extrema,1.3939
+V3,copy,DtoH,9.5588
+V3,kernel,brief_descriptors,0.8209
+V3,kernel,match_descriptors,1.0411
+V3,kernel,compact_matches,0.5761
+V3,kernel,gather_pairs,0.0037
+V3,kernel,ransac_block_winners,27.5207
+V3,kernel,select_and_refit,7.9629
+V3,kernel,blend_pixels,22.2756
+V4,gap,DtoH → blend_pixels,26.7233
+V4,timeline,Độ dài một lượt,137.6356
+V4,timeline,GPU bận,91.1066
+V4,timeline,GPU rảnh,46.529
+V4,timeline,H2D ảnh chồng lấp với tiền xử lý,1.8566
+V4,copy,HtoD,4.3403
+V4,kernel,rgb_to_gray,0.5185
+V4,kernel,gaussian_pass_tiled,12.3993
+V4,kernel,differences_of_gaussians,3.5063
+V4,kernel,reset_candidate_count,0.0043
+V4,kernel,find_extrema,1.4776
+V4,copy,DtoH,10.3479
+V4,kernel,brief_descriptors,0.8131
+V4,kernel,match_descriptors,1.0942
+V4,kernel,compact_matches,0.616
+V4,kernel,gather_pairs,0.004
+V4,kernel,ransac_block_winners,27.1221
+V4,kernel,select_and_refit,7.988
+V4,kernel,blend_pixels,22.7435
+V5,gap,DtoH → blend_pixels,0.0546
+V5,timeline,Độ dài một lượt,99.8445
+V5,timeline,GPU bận,88.994
+V5,timeline,GPU rảnh,10.8505
+V5,timeline,H2D ảnh chồng lấp với tiền xử lý,2.236
+V5,copy,HtoD,4.5634
+V5,kernel,rgb_to_gray,0.5142
+V5,kernel,gaussian_pass_tiled,11.9845
+V5,kernel,differences_of_gaussians,3.2254
+V5,kernel,reset_candidate_count,0.0037
+V5,kernel,find_extrema,1.3552
+V5,copy,DtoH,9.2409
+V5,kernel,brief_descriptors,0.5527
+V5,kernel,match_descriptors,0.8051
+V5,kernel,compact_matches,0.4665
+V5,kernel,gather_pairs,0.0028
+V5,kernel,ransac_block_winners,26.7332
+V5,kernel,select_and_refit,8.2606
+V5,kernel,blend_pixels,23.5314
+V6,gap,DtoH → blend_pixels,0.0585
+V6,timeline,Độ dài một lượt,101.3515
+V6,timeline,GPU bận,90.4363
+V6,timeline,GPU rảnh,10.9151
+V6,timeline,H2D ảnh chồng lấp với tiền xử lý,2.2438
+V6,copy,HtoD,4.7538
+V6,kernel,rgb_to_gray,0.5119
+V6,kernel,gaussian_pass_tiled,11.8078
+V6,kernel,differences_of_gaussians,3.2261
+V6,kernel,reset_candidate_count,0.0037
+V6,kernel,find_extrema,1.3384
+V6,copy,DtoH,9.1299
+V6,kernel,brief_descriptors,0.5526
+V6,kernel,match_descriptors,0.8084
+V6,kernel,compact_matches,0.4687
+V6,kernel,gather_pairs,0.0029
+V6,kernel,ransac_block_winners,27.8884
+V6,kernel,select_model,0.0198
+V6,kernel,mark_inliers,0.0106
+V6,kernel,DeviceScanInitKernel,0.0028
+V6,kernel,DeviceScanKernel,0.0059
+V6,kernel,compact_inliers,0.0034
+V6,kernel,refit_model,4.1915
+V6,kernel,finish_refit,0.0023
+V6,kernel,blend_pixels,27.9625
