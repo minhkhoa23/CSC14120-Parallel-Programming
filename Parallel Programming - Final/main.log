@@ -1,0 +1,1601 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.4)  15 DEC 2026 07:44
+entering extended mode
+ restricted \write18 enabled.
+ file:line:error style messages enabled.
+ %&-line parsing enabled.
+**"d:/CSC14120-Parallel-Programming/Parallel Programming - Final/main.tex"
+(d:/CSC14120-Parallel-Programming/Parallel Programming - Final/main.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-11-26>
+(c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamer.cls
+Document Class: beamer 2026/08/20 v3.78 A class for typesetting presentations
+(c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasemodes.sty (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count276
+)
+\beamer@tempbox=\box53
+\beamer@tempcount=\count277
+\c@beamerpauses=\count278
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasedecode.sty
+\beamer@slideinframe=\count279
+\beamer@minimum=\count280
+\beamer@decode@box=\box54
+)
+\beamer@commentbox=\box55
+\beamer@modecount=\count281
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2026/11/17 v1.0h TeX engine tests
+)
+\headdp=\dimen150
+\footheight=\dimen151
+\sidebarheight=\dimen152
+\beamer@tempdim=\dimen153
+\beamer@finalheight=\dimen154
+\beamer@animht=\dimen155
+\beamer@animdp=\dimen156
+\beamer@animwd=\dimen157
+\beamer@leftmargin=\dimen158
+\beamer@rightmargin=\dimen159
+\beamer@leftsidebar=\dimen160
+\beamer@rightsidebar=\dimen161
+\beamer@boxsize=\dimen162
+\beamer@vboxoffset=\dimen163
+\beamer@descdefault=\dimen164
+\beamer@descriptionwidth=\dimen165
+\beamer@lastskip=\skip50
+\beamer@areabox=\box56
+\beamer@animcurrent=\box57
+\beamer@animshowbox=\box58
+\beamer@sectionbox=\box59
+\beamer@logobox=\box60
+\beamer@linebox=\box61
+\beamer@sectioncount=\count282
+\beamer@subsubsectionmax=\count283
+\beamer@subsectionmax=\count284
+\beamer@sectionmax=\count285
+\beamer@totalheads=\count286
+\beamer@headcounter=\count287
+\beamer@partstartpage=\count288
+\beamer@sectionstartpage=\count289
+\beamer@subsectionstartpage=\count290
+\beamer@animationtempa=\count291
+\beamer@animationtempb=\count292
+\beamer@xpos=\count293
+\beamer@ypos=\count294
+\beamer@ypos@offset=\count295
+\beamer@showpartnumber=\count296
+\beamer@currentsubsection=\count297
+\beamer@coveringdepth=\count298
+\beamer@sectionadjust=\count299
+\beamer@toclastsection=\count300
+\beamer@tocsectionnumber=\count301
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseoptions.sty (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2026-06-01 v1.15 key=value parser (DPC)
+\KV@toks@=\toks17
+))
+\beamer@paperwidth=\skip51
+\beamer@paperheight=\skip52
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2026/11/24 v6.3a Page Geometry
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2026/10/27 v1.7 ifvtex compatibility package
+)
+\Gm@cnth=\count302
+\Gm@cntv=\count303
+\c@Gm@tempcnt=\count304
+\Gm@bindingoffset=\dimen166
+\Gm@wd@mp=\dimen167
+\Gm@odd@mp=\dimen168
+\Gm@even@mp=\dimen169
+\Gm@layoutwidth=\dimen170
+\Gm@layoutheight=\dimen171
+\Gm@layouthoffset=\dimen172
+\Gm@layoutvoffset=\dimen173
+\Gm@dimlist=\toks18
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/math/pgfmath.sty (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
+\pgfutil@everybye=\toks19
+\pgfutil@tempdima=\dimen174
+\pgfutil@tempdimb=\dimen175
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+\pgfutil@abb=\box62
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2026-08-01 v3.1.12 (3.1.12)
+)) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks20
+\pgfkeys@temptoks=\toks21
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex
+\pgfkeys@tmptoks=\toks22
+))) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex
+\pgf@x=\dimen176
+\pgf@xa=\dimen177
+\pgf@xb=\dimen178
+\pgf@xc=\dimen179
+\pgf@y=\dimen180
+\pgf@ya=\dimen181
+\pgf@yb=\dimen182
+\pgf@yc=\dimen183
+\c@pgf@counta=\count305
+\c@pgf@countb=\count306
+\c@pgf@countc=\count307
+\c@pgf@countd=\count308
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+\pgfmath@dimen=\dimen184
+\pgfmath@count=\count309
+\pgfmath@box=\box63
+\pgfmath@toks=\toks23
+\pgfmath@stack@operand=\toks24
+\pgfmath@stack@operation=\toks25
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count310
+))) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2026-06-04 v1.4n Standard LaTeX file (size option)
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2026-06-26 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2026-05-17 v1.4h Standard LaTeX Graphics (DPC,SPQR)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen185
+\Gin@req@width=\dimen186
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+Package: pgfsys 2026-08-01 v3.1.12 (3.1.12)
+\pgf@x=\dimen187
+\pgf@y=\dimen188
+\pgf@xa=\dimen189
+\pgf@ya=\dimen190
+\pgf@xb=\dimen191
+\pgf@yb=\dimen192
+\pgf@xc=\dimen193
+\pgf@yc=\dimen194
+\pgf@xd=\dimen195
+\pgf@yd=\dimen196
+\w@pgf@writea=\write3
+\r@pgf@reada=\read2
+\c@pgf@counta=\count311
+\c@pgf@countb=\count312
+\c@pgf@countc=\count313
+\c@pgf@countd=\count314
+\t@pgf@toka=\toks26
+\t@pgf@tokb=\toks27
+\t@pgf@tokc=\toks28
+\pgf@sys@id@count=\count315
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
+File: pgf.cfg 2026-08-01 v3.1.12 (3.1.12)
+)
+Driver file for pgf: pgfsys-pdftex.def
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
+File: pgfsys-pdftex.def 2026-08-01 v3.1.12 (3.1.12)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def
+File: pgfsys-common-pdf.def 2026-08-01 v3.1.12 (3.1.12)
+))) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfsyssoftpath@smallbuffer@items=\count316
+\pgfsyssoftpath@bigbuffer@items=\count317
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
+File: pgfsysprotocol.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+Package: pgfcore 2026-08-01 v3.1.12 (3.1.12)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex
+File: pgfcorepoints.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@picminx=\dimen197
+\pgf@picmaxx=\dimen198
+\pgf@picminy=\dimen199
+\pgf@picmaxy=\dimen256
+\pgf@pathminx=\dimen257
+\pgf@pathmaxx=\dimen258
+\pgf@pathminy=\dimen259
+\pgf@pathmaxy=\dimen260
+\pgf@xx=\dimen261
+\pgf@xy=\dimen262
+\pgf@yx=\dimen263
+\pgf@yy=\dimen264
+\pgf@zx=\dimen265
+\pgf@zy=\dimen266
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@path@lastx=\dimen267
+\pgf@path@lasty=\dimen268
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex
+File: pgfcorepathusage.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@shorten@end@additional=\dimen269
+\pgf@shorten@start@additional=\dimen270
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex
+File: pgfcorescopes.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfpic=\box64
+\pgf@hbox=\box65
+\pgf@layerbox@main=\box66
+\pgf@picture@serial@count=\count318
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgflinewidth=\dimen271
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex
+File: pgfcoretransformations.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@pt@x=\dimen272
+\pgf@pt@y=\dimen273
+\pgf@pt@temp=\dimen274
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex
+File: pgfcoreobjects.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex
+File: pgfcorearrows.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfarrowsep=\dimen275
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@max=\dimen276
+\pgf@sys@shading@range@num=\count319
+\pgf@shadingcount=\count320
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex
+File: pgfcoreexternal.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfexternal@startupbox=\box67
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex
+File: pgfcorelayers.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex
+File: pgfcoretransparency.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex
+File: pgfcorepatterns.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2026-08-01 v3.1.12 (3.1.12)
+))) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/utilities/xxcolor.sty
+Package: xxcolor 2003/10/24 ver 0.1
+\XC@nummixins=\count321
+\XC@countmixins=\count322
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/base/atbegshi-ltx.sty
+Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
+package with kernel methods
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2026-12-01 v7.01u Hypertext links for LaTeX
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2026-10-28 v0.34 Utility functions of pdfTeX for LuaTeX (HO)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/nameref/nameref.sty
+Package: nameref 2026-11-03 v2.60 Cross-referencing by name of section
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2026/10/27 v1.6a Cleanup title references (HO)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2026-10-27 v3.17 Key value format for package options (HO)
+))
+\c@section@level=\count323
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
+)
+\@linkdim=\dimen277
+\Hy@linkcounter=\count324
+\Hy@pagecounter=\count325
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2026-12-01 v7.01u Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count326
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2026-12-01 v7.01u Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Option `bookmarks' set `true' on input line 4069.
+Package hyperref Info: Option `bookmarksopen' set `true' on input line 4069.
+Package hyperref Info: Option `implicit' set `false' on input line 4069.
+Package hyperref Info: Hyper figures OFF on input line 4198.
+Package hyperref Info: Link nesting OFF on input line 4203.
+Package hyperref Info: Hyper index ON on input line 4206.
+Package hyperref Info: Plain pages OFF on input line 4213.
+Package hyperref Info: Backreferencing OFF on input line 4218.
+Package hyperref Info: Implicit mode OFF; no redefinition of LaTeX internals.
+Package hyperref Info: Bookmarks ON on input line 4465.
+\c@Hy@tempcnt=\count327
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4807.
+\XeTeXLinkMargin=\dimen278
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
+))
+\Fld@menulength=\count328
+\Field@Width=\dimen279
+\Fld@charsize=\dimen280
+Package hyperref Info: Hyper figures OFF on input line 6093.
+Package hyperref Info: Link nesting OFF on input line 6098.
+Package hyperref Info: Hyper index ON on input line 6101.
+Package hyperref Info: backreferencing OFF on input line 6108.
+Package hyperref Info: Link coloring OFF on input line 6113.
+Package hyperref Info: Link coloring with OCG OFF on input line 6118.
+Package hyperref Info: PDF/A mode OFF on input line 6123.
+\Hy@abspage=\count329
+
+
+Package hyperref Message: Stopped early.
+
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2026-12-01 v7.01u Hyperref driver for pdfTeX
+\Fld@listcount=\count330
+\c@bookmark@seq@number=\count331
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
+)) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaserequires.sty (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasecompatibility.sty) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasefont.sty (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\@emptytoks=\toks29
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+))) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasetranslator.sty (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/translator/translator.sty
+Package: translator 2021-05-31 v1.12d Easy translation of strings in LaTeX
+)) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasemisc.sty) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasetwoscreens.sty) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseoverlay.sty
+\beamer@argscount=\count332
+\beamer@lastskipcover=\skip53
+\beamer@trivlistdepth=\count333
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasetitle.sty) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasesection.sty
+\c@lecture=\count334
+\c@part=\count335
+\c@section=\count336
+\c@subsection=\count337
+\c@subsubsection=\count338
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseframe.sty
+\beamer@framebox=\box68
+\beamer@frametitlebox=\box69
+\beamer@zoombox=\box70
+\beamer@zoomcount=\count339
+\beamer@zoomframecount=\count340
+\beamer@frametextheight=\dimen281
+\c@subsectionslide=\count341
+\beamer@frametopskip=\skip54
+\beamer@framebottomskip=\skip55
+\beamer@frametopskipautobreak=\skip56
+\beamer@framebottomskipautobreak=\skip57
+\beamer@envbody=\toks30
+\framewidth=\dimen282
+\c@framenumber=\count342
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseverbatim.sty
+\beamer@verbatimfileout=\write4
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseframesize.sty
+\beamer@splitbox=\box71
+\beamer@autobreakcount=\count343
+\beamer@autobreaklastheight=\dimen283
+\beamer@frametitletoks=\toks31
+\beamer@framesubtitletoks=\toks32
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseframecomponents.sty
+\beamer@colheight=\skip58
+\beamer@footins=\box72
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasecolor.sty) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasenotes.sty
+\beamer@frameboxcopy=\box73
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasetoc.sty) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasetemplates.sty
+\beamer@sbttoks=\toks33
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseauxtemplates.sty (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseboxes.sty
+\bmb@box=\box74
+\bmb@colorbox=\box75
+\bmb@boxwidth=\dimen284
+\bmb@boxheight=\dimen285
+\bmb@prevheight=\dimen286
+\bmb@temp=\dimen287
+\bmb@dima=\dimen288
+\bmb@dimb=\dimen289
+\bmb@prevheight=\dimen290
+)
+\beamer@blockheadheight=\dimen291
+)) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaselocalstructure.sty (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tools/enumerate.sty
+Package: enumerate 2026-06-01 v3.00 enumerate extensions (DPC)
+\@enLab=\toks34
+)
+\beamer@bibiconwidth=\skip59
+\c@figure=\count344
+\c@table=\count345
+\abovecaptionskip=\skip60
+\belowcaptionskip=\skip61
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasenavigation.sty (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasenavigationsymbols.tex)
+\beamer@section@min@dim=\dimen292
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasetheorems.sty (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2026-08-26 v2.18e AMS math features
+\@mathmargin=\skip62
+
+For additional information on amsmath, use the `?' option.
+(c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2026/06/26 v2.01 AMS text
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks35
+\ex@=\dimen293
+)) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen294
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count346
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count347
+\leftroot@=\count348
+LaTeX Info: Redefining \overline on input line 370.
+LaTeX Info: Redefining \colon on input line 381.
+\classnum@=\count349
+\DOTSCASE@=\count350
+LaTeX Info: Redefining \ldots on input line 467.
+LaTeX Info: Redefining \dots on input line 470.
+LaTeX Info: Redefining \cdots on input line 591.
+\Mathstrutbox@=\box76
+\strutbox@=\box77
+LaTeX Info: Redefining \big on input line 693.
+LaTeX Info: Redefining \Big on input line 694.
+LaTeX Info: Redefining \bigg on input line 695.
+LaTeX Info: Redefining \Bigg on input line 696.
+\big@size=\dimen295
+LaTeX Font Info:    Redeclaring font encoding OML on input line 714.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 715.
+\macc@depth=\count351
+LaTeX Info: Redefining \bmod on input line 876.
+LaTeX Info: Redefining \pmod on input line 881.
+LaTeX Info: Redefining \smash on input line 911.
+LaTeX Info: Redefining \relbar on input line 941.
+LaTeX Info: Redefining \Relbar on input line 942.
+\c@MaxMatrixCols=\count352
+\dotsspace@=\muskip18
+\c@parentequation=\count353
+\dspbrk@lvl=\count354
+\tag@help=\toks36
+\row@=\count355
+\column@=\count356
+\maxfields@=\count357
+\andhelp@=\toks37
+\eqnshift@=\dimen296
+\alignsep@=\dimen297
+\tagshift@=\dimen298
+\tagwidth@=\dimen299
+\totwidth@=\dimen300
+\lineht@=\dimen301
+\@envbody=\toks38
+\multlinegap=\skip63
+\multlinetaggap=\skip64
+\mathdisplay@stack=\toks39
+LaTeX Info: Redefining \[ on input line 2937.
+LaTeX Info: Redefining \] on input line 2938.
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amscls/amsthm.sty
+Package: amsthm 2020/05/29 v2.20.6
+\thm@style=\toks40
+\thm@bodyfont=\toks41
+\thm@headfont=\toks42
+\thm@notefont=\toks43
+\thm@headpunct=\toks44
+\thm@preskip=\skip65
+\thm@postskip=\skip66
+\thm@headsep=\skip67
+\dth@everypar=\toks45
+)
+\c@theorem=\count358
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasethemes.sty)) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerthemedefault.sty (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerfontthemedefault.sty) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamercolorthemedefault.sty) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerinnerthemedefault.sty
+\beamer@dima=\dimen302
+\beamer@dimb=\dimen303
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerouterthemedefault.sty))) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/base/inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks46
+\inpenc@posthook=\toks47
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2026-07-31 v2.2a Standard LaTeX package
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/vntex/t5enc.def
+File: t5enc.def 2006/11/21 v1.4 Vietnamese T5 encoding
+Now handling font encoding T5 ...
+... processing UTF-8 mapping file for font encoding T5
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/vntex/t5enc.dfu
+File: t5enc.dfu 2006/08/19 v1.1 UTF8 support for Vietnamese
+   defining Unicode char U+00AB (decimal 171)
+   defining Unicode char U+00BB (decimal 187)
+   defining Unicode char U+00C0 (decimal 192)
+   defining Unicode char U+00C1 (decimal 193)
+   defining Unicode char U+00C2 (decimal 194)
+   defining Unicode char U+00C3 (decimal 195)
+   defining Unicode char U+00C8 (decimal 200)
+   defining Unicode char U+00C9 (decimal 201)
+   defining Unicode char U+00CA (decimal 202)
+   defining Unicode char U+00CC (decimal 204)
+   defining Unicode char U+00CD (decimal 205)
+   defining Unicode char U+00D2 (decimal 210)
+   defining Unicode char U+00D3 (decimal 211)
+   defining Unicode char U+00D4 (decimal 212)
+   defining Unicode char U+00D5 (decimal 213)
+   defining Unicode char U+00D9 (decimal 217)
+   defining Unicode char U+00DA (decimal 218)
+   defining Unicode char U+00DD (decimal 221)
+   defining Unicode char U+00E0 (decimal 224)
+   defining Unicode char U+00E1 (decimal 225)
+   defining Unicode char U+00E2 (decimal 226)
+   defining Unicode char U+00E3 (decimal 227)
+   defining Unicode char U+00E8 (decimal 232)
+   defining Unicode char U+00E9 (decimal 233)
+   defining Unicode char U+00EA (decimal 234)
+   defining Unicode char U+00EC (decimal 236)
+   defining Unicode char U+00ED (decimal 237)
+   defining Unicode char U+00F2 (decimal 242)
+   defining Unicode char U+00F3 (decimal 243)
+   defining Unicode char U+00F4 (decimal 244)
+   defining Unicode char U+00F5 (decimal 245)
+   defining Unicode char U+00F9 (decimal 249)
+   defining Unicode char U+00FA (decimal 250)
+   defining Unicode char U+00FD (decimal 253)
+   defining Unicode char U+0102 (decimal 258)
+   defining Unicode char U+0103 (decimal 259)
+   defining Unicode char U+0110 (decimal 272)
+   defining Unicode char U+0111 (decimal 273)
+   defining Unicode char U+0128 (decimal 296)
+   defining Unicode char U+0129 (decimal 297)
+   defining Unicode char U+0131 (decimal 305)
+   defining Unicode char U+0168 (decimal 360)
+   defining Unicode char U+0169 (decimal 361)
+   defining Unicode char U+01A0 (decimal 416)
+   defining Unicode char U+01A1 (decimal 417)
+   defining Unicode char U+01AF (decimal 431)
+   defining Unicode char U+01B0 (decimal 432)
+   defining Unicode char U+1EA0 (decimal 7840)
+   defining Unicode char U+1EA1 (decimal 7841)
+   defining Unicode char U+1EA2 (decimal 7842)
+   defining Unicode char U+1EA3 (decimal 7843)
+   defining Unicode char U+1EA4 (decimal 7844)
+   defining Unicode char U+1EA5 (decimal 7845)
+   defining Unicode char U+1EA6 (decimal 7846)
+   defining Unicode char U+1EA7 (decimal 7847)
+   defining Unicode char U+1EA8 (decimal 7848)
+   defining Unicode char U+1EA9 (decimal 7849)
+   defining Unicode char U+1EAA (decimal 7850)
+   defining Unicode char U+1EAB (decimal 7851)
+   defining Unicode char U+1EAC (decimal 7852)
+   defining Unicode char U+1EAD (decimal 7853)
+   defining Unicode char U+1EAE (decimal 7854)
+   defining Unicode char U+1EAF (decimal 7855)
+   defining Unicode char U+1EB0 (decimal 7856)
+   defining Unicode char U+1EB1 (decimal 7857)
+   defining Unicode char U+1EB2 (decimal 7858)
+   defining Unicode char U+1EB3 (decimal 7859)
+   defining Unicode char U+1EB4 (decimal 7860)
+   defining Unicode char U+1EB5 (decimal 7861)
+   defining Unicode char U+1EB6 (decimal 7862)
+   defining Unicode char U+1EB7 (decimal 7863)
+   defining Unicode char U+1EB8 (decimal 7864)
+   defining Unicode char U+1EB9 (decimal 7865)
+   defining Unicode char U+1EBA (decimal 7866)
+   defining Unicode char U+1EBB (decimal 7867)
+   defining Unicode char U+1EBC (decimal 7868)
+   defining Unicode char U+1EBD (decimal 7869)
+   defining Unicode char U+1EBE (decimal 7870)
+   defining Unicode char U+1EBF (decimal 7871)
+   defining Unicode char U+1EC0 (decimal 7872)
+   defining Unicode char U+1EC1 (decimal 7873)
+   defining Unicode char U+1EC2 (decimal 7874)
+   defining Unicode char U+1EC3 (decimal 7875)
+   defining Unicode char U+1EC4 (decimal 7876)
+   defining Unicode char U+1EC5 (decimal 7877)
+   defining Unicode char U+1EC6 (decimal 7878)
+   defining Unicode char U+1EC7 (decimal 7879)
+   defining Unicode char U+1EC8 (decimal 7880)
+   defining Unicode char U+1EC9 (decimal 7881)
+   defining Unicode char U+1ECA (decimal 7882)
+   defining Unicode char U+1ECB (decimal 7883)
+   defining Unicode char U+1ECC (decimal 7884)
+   defining Unicode char U+1ECD (decimal 7885)
+   defining Unicode char U+1ECE (decimal 7886)
+   defining Unicode char U+1ECF (decimal 7887)
+   defining Unicode char U+1ED0 (decimal 7888)
+   defining Unicode char U+1ED1 (decimal 7889)
+   defining Unicode char U+1ED2 (decimal 7890)
+   defining Unicode char U+1ED3 (decimal 7891)
+   defining Unicode char U+1ED4 (decimal 7892)
+   defining Unicode char U+1ED5 (decimal 7893)
+   defining Unicode char U+1ED6 (decimal 7894)
+   defining Unicode char U+1ED7 (decimal 7895)
+   defining Unicode char U+1ED8 (decimal 7896)
+   defining Unicode char U+1ED9 (decimal 7897)
+   defining Unicode char U+1EDA (decimal 7898)
+   defining Unicode char U+1EDB (decimal 7899)
+   defining Unicode char U+1EDC (decimal 7900)
+   defining Unicode char U+1EDD (decimal 7901)
+   defining Unicode char U+1EDE (decimal 7902)
+   defining Unicode char U+1EDF (decimal 7903)
+   defining Unicode char U+1EE0 (decimal 7904)
+   defining Unicode char U+1EE1 (decimal 7905)
+   defining Unicode char U+1EE2 (decimal 7906)
+   defining Unicode char U+1EE3 (decimal 7907)
+   defining Unicode char U+1EE4 (decimal 7908)
+   defining Unicode char U+1EE5 (decimal 7909)
+   defining Unicode char U+1EE6 (decimal 7910)
+   defining Unicode char U+1EE7 (decimal 7911)
+   defining Unicode char U+1EE8 (decimal 7912)
+   defining Unicode char U+1EE9 (decimal 7913)
+   defining Unicode char U+1EEA (decimal 7914)
+   defining Unicode char U+1EEB (decimal 7915)
+   defining Unicode char U+1EEC (decimal 7916)
+   defining Unicode char U+1EED (decimal 7917)
+   defining Unicode char U+1EEE (decimal 7918)
+   defining Unicode char U+1EEF (decimal 7919)
+   defining Unicode char U+1EF0 (decimal 7920)
+   defining Unicode char U+1EF1 (decimal 7921)
+   defining Unicode char U+1EF2 (decimal 7922)
+   defining Unicode char U+1EF3 (decimal 7923)
+   defining Unicode char U+1EF4 (decimal 7924)
+   defining Unicode char U+1EF5 (decimal 7925)
+   defining Unicode char U+1EF6 (decimal 7926)
+   defining Unicode char U+1EF7 (decimal 7927)
+   defining Unicode char U+1EF8 (decimal 7928)
+   defining Unicode char U+1EF9 (decimal 7929)
+   defining Unicode char U+200C (decimal 8204)
+   defining Unicode char U+2013 (decimal 8211)
+   defining Unicode char U+2014 (decimal 8212)
+   defining Unicode char U+2018 (decimal 8216)
+   defining Unicode char U+2019 (decimal 8217)
+   defining Unicode char U+201A (decimal 8218)
+   defining Unicode char U+201C (decimal 8220)
+   defining Unicode char U+201D (decimal 8221)
+   defining Unicode char U+201E (decimal 8222)
+   defining Unicode char U+2030 (decimal 8240)
+   defining Unicode char U+2031 (decimal 8241)
+   defining Unicode char U+2039 (decimal 8249)
+   defining Unicode char U+203A (decimal 8250)
+   defining Unicode char U+2423 (decimal 9251)
+))
+LaTeX Font Info:    Trying to load font information for T5+cmss on input line 116.
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/vntex/t5cmss.fd
+File: t5cmss.fd 1999/05/25 v2.5h Standard LaTeX font definitions
+)) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen304
+\lightrulewidth=\dimen305
+\cmidrulewidth=\dimen306
+\belowrulesep=\dimen307
+\belowbottomsep=\dimen308
+\aboverulesep=\dimen309
+\abovetopsep=\dimen310
+\cmidrulesep=\dimen311
+\cmidrulekern=\dimen312
+\defaultaddspace=\dimen313
+\@cmidla=\count359
+\@cmidlb=\count360
+\@aboverulesep=\dimen314
+\@belowrulesep=\dimen315
+\@thisruleclass=\count361
+\@lastruleclass=\count362
+\@thisrulewidth=\dimen316
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+Package: pgf 2026-08-01 v3.1.12 (3.1.12)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfnodeparttextbox=\box78
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty
+Package: pgfcomp-version-0-65 2026-08-01 v3.1.12 (3.1.12)
+\pgf@nodesepstart=\dimen317
+\pgf@nodesepend=\dimen318
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty
+Package: pgfcomp-version-1-18 2026-08-01 v3.1.12 (3.1.12)
+)) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
+Package: pgffor 2026-08-01 v3.1.12 (3.1.12)
+\pgffor@iter=\dimen319
+\pgffor@skip=\dimen320
+\pgffor@stack=\toks48
+\pgffor@toks=\toks49
+)) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+Package: tikz 2026-08-01 v3.1.12 (3.1.12)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@plot@mark@count=\count363
+\pgfplotmarksize=\dimen321
+)
+\tikz@lastx=\dimen322
+\tikz@lasty=\dimen323
+\tikz@lastxsaved=\dimen324
+\tikz@lastysaved=\dimen325
+\tikz@lastmovetox=\dimen326
+\tikz@lastmovetoy=\dimen327
+\tikzleveldistance=\dimen328
+\tikzsiblingdistance=\dimen329
+\tikz@figbox=\box79
+\tikz@figbox@bg=\box80
+\tikz@tempbox=\box81
+\tikz@tempbox@bg=\box82
+\tikztreelevel=\count364
+\tikznumberofchildren=\count365
+\tikznumberofcurrentchild=\count366
+\tikz@fig@count=\count367
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfmatrixcurrentrow=\count368
+\pgfmatrixcurrentcolumn=\count369
+\pgf@matrix@numberofcolumns=\count370
+)
+\tikz@expandcount=\count371
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2026-08-01 v3.1.12 (3.1.12)
+))) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.code.tex
+File: tikzlibraryshapes.code.tex 2026-08-01 v3.1.12 (3.1.12)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2026-08-01 v3.1.12 (3.1.12)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.geometric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.misc.code.tex
+File: tikzlibraryshapes.misc.code.tex 2026-08-01 v3.1.12 (3.1.12)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.misc.code.tex
+File: pgflibraryshapes.misc.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.symbols.code.tex
+File: tikzlibraryshapes.symbols.code.tex 2026-08-01 v3.1.12 (3.1.12)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.symbols.code.tex
+File: pgflibraryshapes.symbols.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.arrows.code.tex
+File: tikzlibraryshapes.arrows.code.tex 2026-08-01 v3.1.12 (3.1.12)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.arrows.code.tex
+File: pgflibraryshapes.arrows.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.callouts.code.tex (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.callouts.code.tex)) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshapes.multipart.code.tex
+File: tikzlibraryshapes.multipart.code.tex 2026-08-01 v3.1.12 (3.1.12)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshapes.multipart.code.tex
+File: pgflibraryshapes.multipart.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfnodepartlowerbox=\box83
+\pgfnodeparttwobox=\box84
+\pgfnodepartthreebox=\box85
+\pgfnodepartfourbox=\box86
+\pgfnodeparttwentybox=\box87
+\pgfnodepartnineteenbox=\box88
+\pgfnodeparteighteenbox=\box89
+\pgfnodepartseventeenbox=\box90
+\pgfnodepartsixteenbox=\box91
+\pgfnodepartfifteenbox=\box92
+\pgfnodepartfourteenbox=\box93
+\pgfnodepartthirteenbox=\box94
+\pgfnodeparttwelvebox=\box95
+\pgfnodepartelevenbox=\box96
+\pgfnodeparttenbox=\box97
+\pgfnodepartninebox=\box98
+\pgfnodeparteightbox=\box99
+\pgfnodepartsevenbox=\box100
+\pgfnodepartsixbox=\box101
+\pgfnodepartfivebox=\box102
+))) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryarrows.code.tex
+File: tikzlibraryarrows.code.tex 2026-08-01 v3.1.12 (3.1.12)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.code.tex
+File: pgflibraryarrows.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\arrowsize=\dimen330
+)) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarypositioning.code.tex
+File: tikzlibrarypositioning.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.code.tex
+File: pgflibraryarrows.meta.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfarrowinset=\dimen331
+\pgfarrowlength=\dimen332
+\pgfarrowwidth=\dimen333
+\pgfarrowlinewidth=\dimen334
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryfit.code.tex
+File: tikzlibraryfit.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarybackgrounds.code.tex
+File: tikzlibrarybackgrounds.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@layerbox@background=\box103
+\pgf@layerboxsaved@background=\box104
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarycalc.code.tex
+File: tikzlibrarycalc.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf-blur/tikzlibraryshadows.blur.code.tex  v1.02, 2012/12/09 (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryshadows.code.tex
+File: tikzlibraryshadows.code.tex 2026-08-01 v3.1.12 (3.1.12)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryfadings.code.tex
+File: tikzlibraryfadings.code.tex 2026-08-01 v3.1.12 (3.1.12)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/libraries/pgflibraryfadings.code.tex
+File: pgflibraryfadings.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)))
+\pgfbs@fading@count=\count372
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/transparent/transparent.sty
+Package: transparent 2026-11-22 v1.7 Transparency with color stacks
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/transparent/transparent-nometadata.sty
+Package: transparent-nometadata 2026-11-22 v1.7 Transparency via pdfTeX's color stack (HO)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/auxhook/auxhook.sty
+Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
+))) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/listings/listings.sty
+\lst@mode=\count373
+\lst@gtempboxa=\box105
+\lst@token=\toks50
+\lst@length=\count374
+\lst@currlwidth=\dimen335
+\lst@column=\count375
+\lst@pos=\count376
+\lst@lostspace=\dimen336
+\lst@width=\dimen337
+\lst@newlines=\count377
+\lst@lineno=\count378
+\lst@maxwidth=\dimen338
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/listings/lstpatch.sty
+File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+\c@lstnumber=\count379
+\lst@skipnumbers=\count380
+\lst@framebox=\box106
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/listings/listings.cfg
+File: listings.cfg 2025/11/14 1.11b listings configuration
+))
+Package: listings 2025/11/14 1.11b (Carsten Heinz)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen339
+\captionmargin=\dimen340
+\caption@leftmargin=\dimen341
+\caption@rightmargin=\dimen342
+\caption@width=\dimen343
+\caption@indent=\dimen344
+\caption@parindent=\dimen345
+\caption@hangindent=\dimen346
+Package caption Info: beamer document class detected.
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/caption/caption-beamer.sto
+File: caption-beamer.sto 2022/01/06 v2.0c Adaption of the caption package to the beamer document classes (AR)
+))
+\c@caption@flags=\count381
+\c@continuedfloat=\count382
+Package caption Info: hyperref package is loaded.
+Package caption Info: Hyperref support is turned off
+(caption)             because hyperref has stopped early.
+Package caption Info: listings package is loaded.
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tools/array.sty
+Package: array 2026/06/26 v2.7b Tabular extension package (FMi)
+\col@sep=\dimen347
+\ar@mcellbox=\box107
+\extrarowheight=\dimen348
+\NC@list=\toks51
+\extratabsurround=\skip68
+\backup@length=\skip69
+\ar@cellbox=\box108
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/makecell/makecell.sty
+Package: makecell 2009/08/03 V0.1e Managing of Tab Column Heads and Cells
+\rotheadsize=\dimen349
+\c@nlinenum=\count383
+\TeXr@lab=\toks52
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerthemeFrankfurt.sty (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerouterthemesmoothbars.sty) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamerinnerthemerounded.sty) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamercolorthemeorchid.sty) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamercolorthemewhale.sty)) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/beamer/beamercolorthemecrane.sty)
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\footnote' on input line 89.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\footnote' on input line 89.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\footnote' on input line 89.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\\' on input line 89.
+
+(c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def
+File: l3backend-pdftex.def 2026-11-26 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count384
+) (./main.aux)
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 93.
+LaTeX Font Info:    ... okay on input line 93.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 93.
+LaTeX Font Info:    ... okay on input line 93.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 93.
+LaTeX Font Info:    ... okay on input line 93.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 93.
+LaTeX Font Info:    ... okay on input line 93.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 93.
+LaTeX Font Info:    ... okay on input line 93.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 93.
+LaTeX Font Info:    ... okay on input line 93.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 93.
+LaTeX Font Info:    ... okay on input line 93.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 93.
+LaTeX Font Info:    ... okay on input line 93.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 93.
+LaTeX Font Info:    ... okay on input line 93.
+LaTeX Font Info:    Checking defaults for T5/cmr/m/n on input line 93.
+LaTeX Font Info:    Trying to load font information for T5+cmr on input line 93.
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/vntex/t5cmr.fd
+File: t5cmr.fd 1999/05/25 v2.5h Standard LaTeX font definitions
+)
+LaTeX Font Info:    ... okay on input line 93.
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: custom
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: includehead includefoot 
+* h-part:(L,W,R)=(28.45274pt, 398.3386pt, 28.45274pt)
+* v-part:(T,H,B)=(0.0pt, 256.0748pt, 0.0pt)
+* \paperwidth=455.24408pt
+* \paperheight=256.0748pt
+* \textwidth=398.3386pt
+* \textheight=227.62207pt
+* \oddsidemargin=-43.81725pt
+* \evensidemargin=-43.81725pt
+* \topmargin=-72.26999pt
+* \headheight=14.22636pt
+* \headsep=0.0pt
+* \topskip=10.0pt
+* \footskip=14.22636pt
+* \marginparwidth=3.0pt
+* \marginparsep=11.0pt
+* \columnsep=10.0pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+(c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
+))
+Package hyperref Info: Link coloring OFF on input line 93.
+ (./main.out) (./main.out)
+\@outlinefile=\write5
+\openout5 = `main.out'.
+
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> OT1/cmss/m/n on input line 93.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 93.
+\symnumbers=\mathgroup6
+\sympureletters=\mathgroup7
+LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
+(Font)                  OT1/cmss/m/n --> T5/cmr/m/n on input line 93.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 93.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
+(Font)                  OT1/cmr/bx/n --> T5/cmss/b/n on input line 93.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
+(Font)                  OT1/cmr/bx/n --> T5/cmss/b/n on input line 93.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 93.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> T5/cmss/m/n on input line 93.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> T5/cmss/m/n on input line 93.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 93.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/cmr/m/it --> T5/cmss/m/it on input line 93.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/cmr/bx/it --> T5/cmss/m/it on input line 93.
+LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 93.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/cmtt/m/n --> T5/cmtt/m/n on input line 93.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/cmtt/m/n --> T5/cmtt/m/n on input line 93.
+LaTeX Font Info:    Overwriting symbol font `numbers' in version `bold'
+(Font)                  T5/cmss/m/n --> T5/cmss/b/n on input line 93.
+LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
+(Font)                  T5/cmss/m/it --> T5/cmss/b/it on input line 93.
+LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `bold'
+(Font)                  OT1/cmss/b/n --> T5/cmr/b/n on input line 93.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
+(Font)                  T5/cmss/b/n --> T5/cmss/b/n on input line 93.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  T5/cmss/m/n --> T5/cmss/b/n on input line 93.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  T5/cmss/m/it --> T5/cmss/b/it on input line 93.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  T5/cmtt/m/n --> T5/cmtt/b/n on input line 93.
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/translator/translator-basic-dictionary-English.dict
+Dictionary: translator-basic-dictionary, Language: English 
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/translator/translator-bibliography-dictionary-English.dict
+Dictionary: translator-bibliography-dictionary, Language: English 
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/translator/translator-environment-dictionary-English.dict
+Dictionary: translator-environment-dictionary, Language: English 
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/translator/translator-months-dictionary-English.dict
+Dictionary: translator-months-dictionary, Language: English 
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/translator/translator-numbers-dictionary-English.dict
+Dictionary: translator-numbers-dictionary, Language: English 
+) (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/translator/translator-theorem-dictionary-English.dict
+Dictionary: translator-theorem-dictionary, Language: English 
+)
+\c@lstlisting=\count385
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: End \AtBeginDocument code.
+ (./main.nav)
+Overfull \hbox (113.77008pt too wide) detected at line 93
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (113.77008pt too wide) detected at line 97
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+LaTeX Font Info:    Trying to load font information for U+msa on input line 97.
+(c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 97.
+ (c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+
+LaTeX Font Warning: Font shape `T5/cmss/m/it' in size <10> not available
+(Font)              Font shape `T5/cmss/m/sl' tried instead on input line 97.
+
+
+LaTeX Font Warning: Font shape `T5/cmss/m/it' in size <7> not available
+(Font)              Font shape `T5/cmss/m/sl' tried instead on input line 97.
+
+
+LaTeX Font Warning: Font shape `T5/cmss/m/it' in size <5> not available
+(Font)              Font shape `T5/cmss/m/sl' tried instead on input line 97.
+
+
+LaTeX Font Warning: Font shape `T5/cmss/m/it' in size <8> not available
+(Font)              Font shape `T5/cmss/m/sl' tried instead on input line 97.
+
+
+LaTeX Font Warning: Font shape `T5/cmss/m/it' in size <6> not available
+(Font)              Font shape `T5/cmss/m/sl' tried instead on input line 97.
+
+[1
+
+{c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
+Overfull \hbox (113.77008pt too wide) detected at line 101
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+(./main.toc) [2
+
+] (./overview_approach.tex
+Overfull \hbox (113.77008pt too wide) detected at line 1
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+(./main.toc) [3
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 12
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+<img/pipeline_panorama_image.png, id=485, 1438.6247pt x 664.73344pt>
+File: img/pipeline_panorama_image.png Graphic file (type png)
+<use img/pipeline_panorama_image.png>
+Package pdftex.def Info: img/pipeline_panorama_image.png  used on input line 12.
+(pdftex.def)             Requested size: 380.13615pt x 175.64638pt.
+
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[4
+
+ <./img/pipeline_panorama_image.png>]
+Overfull \hbox (113.77008pt too wide) detected at line 14
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+(./main.toc) [5
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 56
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+
+LaTeX Font Warning: Font shape `T5/cmss/m/it' in size <9> not available
+(Font)              Font shape `T5/cmss/m/sl' tried instead on input line 56.
+
+<img/image1_left_1280x720.jpg, id=698, 1284.8pt x 722.7pt>
+File: img/image1_left_1280x720.jpg Graphic file (type jpg)
+<use img/image1_left_1280x720.jpg>
+Package pdftex.def Info: img/image1_left_1280x720.jpg  used on input line 56.
+(pdftex.def)             Requested size: 128.10419pt x 72.05368pt.
+<img/image2_left_1280x720.jpg, id=699, 1284.8pt x 722.7pt>
+File: img/image2_left_1280x720.jpg Graphic file (type jpg)
+<use img/image2_left_1280x720.jpg>
+Package pdftex.def Info: img/image2_left_1280x720.jpg  used on input line 56.
+(pdftex.def)             Requested size: 128.10419pt x 72.05368pt.
+<img/image3_left_1280x720.jpg, id=700, 1284.8pt x 722.7pt>
+File: img/image3_left_1280x720.jpg Graphic file (type jpg)
+<use img/image3_left_1280x720.jpg>
+Package pdftex.def Info: img/image3_left_1280x720.jpg  used on input line 56.
+(pdftex.def)             Requested size: 128.10419pt x 72.05368pt.
+<img/image4_left_1280x720.jpg, id=701, 1284.8pt x 722.7pt>
+File: img/image4_left_1280x720.jpg Graphic file (type jpg)
+<use img/image4_left_1280x720.jpg>
+Package pdftex.def Info: img/image4_left_1280x720.jpg  used on input line 56.
+(pdftex.def)             Requested size: 128.10419pt x 72.05368pt.
+
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[6
+
+ <./img/image1_left_1280x720.jpg> <./img/image2_left_1280x720.jpg> <./img/image3_left_1280x720.jpg> <./img/image4_left_1280x720.jpg>]
+Overfull \hbox (113.77008pt too wide) detected at line 59
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+(./main.toc) [7
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 61
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+(./main.toc)
+Overfull \vbox (155.64995pt too high) detected at line 61
+ []
+
+[8
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 64
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[9
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 66
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+(./main.toc)
+Overfull \vbox (155.64995pt too high) detected at line 66
+ []
+
+[10
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 69
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[11
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 71
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+(./main.toc)
+Overfull \vbox (155.64995pt too high) detected at line 71
+ []
+
+[12
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 74
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[13
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 76
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+(./main.toc)
+Overfull \vbox (155.64995pt too high) detected at line 76
+ []
+
+[14
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 79
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[15
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 81
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+(./main.toc)
+Overfull \vbox (155.64995pt too high) detected at line 81
+ []
+
+[16
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 84
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[17
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 86
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+(./main.toc)
+Overfull \vbox (155.64995pt too high) detected at line 86
+ []
+
+[18
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 89
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[19
+
+]) (./results_analysis.tex
+Overfull \hbox (113.77008pt too wide) detected at line 1
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+(./main.toc) [20
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 4
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[21
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 7
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[22
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 9
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+(./main.toc) [23
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 12
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[24
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 15
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[25
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 18
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+(./main.toc) [26
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 21
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[27
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 24
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[28
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 27
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+(./main.toc) [29
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 30
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[30
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 33
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[31
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 36
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+(./main.toc) [32
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 39
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[33
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 42
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[34
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 45
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+(./main.toc) [35
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 48
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[36
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 51
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[37
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 54
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+(./main.toc) [38
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 57
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[39
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 60
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[40
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 63
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+(./main.toc) [41
+
+]
+Overfull \hbox (113.77008pt too wide) detected at line 66
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[42
+
+]) (./optimizations_lessons.tex
+Overfull \hbox (113.77008pt too wide) detected at line 1
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+(./main.toc) [43
+
+])
+Overfull \hbox (113.77008pt too wide) detected at line 128
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+LaTeX Font Info:    Trying to load font information for T5+cmtt on input line 128.
+(c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/vntex/t5cmtt.fd
+File: t5cmtt.fd 1999/05/25 v2.5h Standard LaTeX font definitions
+)
+Overfull \hbox (113.77008pt too wide) has occurred while \output is active
+  [] [][][] [][][] [][][][][][][][][][][][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][][] [][][] [][][]  
+ []
+
+[44
+
+]
+\tf@nav=\write6
+\openout6 = `main.nav'.
+
+\tf@toc=\write7
+\openout7 = `main.toc'.
+
+\tf@snm=\write8
+\openout8 = `main.snm'.
+
+ (./main.aux)
+ ***********
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-11-26>
+ ***********
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: AE3C68FF4750B0A61E0A5E300B440409;3171.
+ ) 
+Here is how much of TeX's memory you used:
+ 32068 strings out of 468879
+ 662606 string characters out of 5450141
+ 1080298 words of memory out of 5000000
+ 60584 multiletter control sequences out of 15000+600000
+ 652155 words of font info for 88 fonts, out of 8000000 for 9000
+ 14 hyphenation exceptions out of 8191
+ 101i,20n,107p,444b,787s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfss0600.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfss0700.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnss10.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnss12.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnss8.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnss9.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnssbx10.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vnssi8.pfb><c:/Users/ASUS/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/vntex/vnr/vntt8.pfb>
+Output written on main.pdf (44 pages, 2523222 bytes).
+PDF statistics:
+ 4545 PDF objects out of 5155 (max. 8388607)
+ 1987 compressed objects within 20 object streams
+ 109 named destinations out of 1000 (max. 500000)
+ 398 words of extra memory for PDF output out of 10000 (max. 10000000)
+

@@ -1,11 +1,58 @@
 \section{Problem Overview}
 \begin{frame}{Problem Overview}
-    abcxyz
+    \medskip
+    {\centering
+        \includegraphics[
+            width=\linewidth,
+            height=0.76\textheight,
+            keepaspectratio
+        ]{img/pipeline_panorama_image.png}\par
+    }
+    \medskip
 \end{frame}
 
 \section{Dataset}
 \begin{frame}{Dataset}
-    abcxyz
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{0.30\textwidth}
+            \small
+            \textbf{4 cặp ảnh RGB}\par
+            Mỗi cặp gồm một ảnh trái và một ảnh phải có vùng chồng lấp.
+
+            \medskip
+            \textbf{3 độ phân giải}\par
+            720p ($1280 \times 720$)\par
+            1080p ($1920 \times 1080$)\par
+            4K ($3840 \times 2160$)
+
+            \medskip
+            \textbf{12 tổ hợp thử nghiệm}\par
+            Mỗi cặp được chạy ở cả ba độ phân giải.
+        \end{column}
+
+        \begin{column}{0.67\textwidth}
+            \centering
+            \footnotesize
+            \begin{tabular}{@{}c@{\hspace{0.02\linewidth}}c@{}}
+                \includegraphics[width=0.48\linewidth]
+                    {img/image1_left_1280x720.jpg} &
+                \includegraphics[width=0.48\linewidth]
+                    {img/image2_left_1280x720.jpg} \\
+                Cặp 1 -- Cảnh đô thị &
+                Cặp 2 -- Hành lang \\[0.6em]
+
+                \includegraphics[width=0.48\linewidth]
+                    {img/image3_left_1280x720.jpg} &
+                \includegraphics[width=0.48\linewidth]
+                    {img/image4_left_1280x720.jpg} \\
+                Cặp 3 -- Quảng trường &
+                Cặp 4 -- Chậu cây ban đêm
+            \end{tabular}
+
+            \smallskip
+            \par\scriptsize Ảnh trái của mỗi cặp ở độ phân giải 720p.
+        \end{column}
+    \end{columns}
 \end{frame}
 
 
