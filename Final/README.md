@@ -59,7 +59,7 @@ build/stitch Dataset/image1_left_1280x720.jpg \
 - Khi dùng `--metrics`, file JSON gồm số keypoint, match, inlier, homography, kích thước panorama và số liệu thời gian.
 
 ## Video Link
-
+https://www.youtube.com/watch?v=WU_5oXOhA9c
 
 ## Dataset Link
-
+https://drive.google.com/drive/folders/1vduPHVTA9waqbXzksY8V9IRk69BgFCBw?usp=drive_link
